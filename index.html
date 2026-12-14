@@ -176,34 +176,37 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
 .bkw{position:relative;margin:26px auto 0;max-width:1180px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #book{margin:0 auto}
 .pgx{background:#fff;overflow:hidden}.pgx img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
-.wm{position:absolute;inset:0;pointer-events:none;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Ctext x='10' y='130' transform='rotate(-24 160 110)' font-family='Montserrat,Arial' font-size='15' font-weight='700' fill='%23451A16' fill-opacity='.07'%3EECMI Guatemala · Solo lectura%3C/text%3E%3C/svg%3E")}
+.bkw{overflow:hidden}.bz{position:relative;transform-origin:0 0}
+.pan{position:absolute;inset:0;z-index:4;display:none;cursor:grab;touch-action:none}.bkw.zd .pan{display:block}.pan:active{cursor:grabbing}
 .mc{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
 .mc button{min-width:48px;height:48px;border-radius:24px;border:0;background:var(--ama);color:var(--cafe);cursor:pointer;font:700 14px Montserrat;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
 .mc button:disabled{opacity:.35;cursor:default}.mc b{font:400 24px "Bebas Neue";letter-spacing:.05em;min-width:150px;text-align:center}
 .tb{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;margin-top:8px}
 .tb button{flex:none;width:62px;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;opacity:.55;scroll-snap-align:center;background:#fff;outline:2px solid transparent}
 .tb button.on{opacity:1;outline-color:var(--ama)}.tb img{width:62px;aspect-ratio:8.5/11;object-fit:cover;pointer-events:none}
-.zm{position:absolute;left:0;top:0;width:100%;z-index:90;background:rgba(20,8,6,.96);display:none;overflow:hidden;touch-action:none}
-.zm.on{display:block}.zm img{position:absolute;left:50%;top:50%;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;cursor:grab;background:#fff}
-.zm .zb{position:absolute;right:14px;top:14px;display:flex;gap:8px;z-index:2}
-.zm .zb button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ama);color:var(--cafe);font:800 22px Montserrat;cursor:pointer}
-.zm .zt{position:absolute;left:16px;top:22px;color:var(--ama);font:400 22px "Bebas Neue";letter-spacing:.05em;z-index:2}
+.zg{display:inline-flex;align-items:center;gap:6px;background:rgba(255,250,242,.1);border-radius:26px;padding:2px}
+.zg button{min-width:44px;height:44px;padding:0;font:800 22px Montserrat}.zg i{font:700 13px Montserrat;font-style:normal;min-width:44px;text-align:center}
+.mv.fs{position:fixed;inset:0;z-index:300;background:var(--cafe);display:flex;flex-direction:column;padding:10px 10px 4px}
+.mv.fs .bkw{flex:1;min-height:0;width:100%;max-width:none;margin:0}.mv.fs .wrap{flex:none;width:100%}.mv.fs .mc{margin-top:8px}.mv.fs .tb{padding:8px 2px;margin-top:2px}
+body.visor>*:not(#manual){display:none!important}body.visor{overflow:hidden}
 .pv{position:absolute;inset:0;z-index:95;background:var(--cafe);color:var(--ama);display:none;place-items:center;font:400 28px "Bebas Neue";text-align:center;padding:20px}.pv.on{display:grid}
 </style>
 <section class="band man" id="manual">
  <div class="wrap">
   <h2 class="rv">Manual oficial</h2>
-  <p class="lead rv">Hojea el manual como una revista. Pasa las páginas con las flechas, arrastrando la esquina o deslizando en tu celular, y usa la lupa para ampliar cualquier página.</p>
+  <p class="lead rv">Hojea el manual como una revista. Pasa las páginas con las flechas, arrastrando la esquina o deslizando en tu celular, y usa los botones + y − para ampliar sin salir del visor, o ábrelo en pantalla completa.</p>
  </div>
- <div class="bkw" id="bkw"><div id="book"></div><div class="wm"></div><div class="pv" id="pvx">Contenido protegido · Solo lectura en línea</div></div>
+ <div class="mv" id="mv">
+ <div class="bkw" id="bkw"><div class="bz" id="bz"><div id="book"></div></div><div class="pan" id="pan"></div><div class="pv" id="pvx">Contenido protegido · Solo lectura en línea</div></div>
  <div class="wrap">
   <div class="mc"><button id="pv" aria-label="Página anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <b id="pn">Portada</b>
   <button id="nx" aria-label="Página siguiente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button id="zbt" aria-label="Ampliar página"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5M10 7v6M7 10h6"/></svg>Ampliar</button></div>
+  <span class="zg"><button id="zo" aria-label="Alejar" disabled>−</button><i id="zl">100%</i><button id="zi" aria-label="Acercar">+</button></span>
+  <button id="fsb" aria-label="Pantalla completa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fst">Pantalla completa</span></button></div>
   <div class="tb" id="tb"></div>
  </div>
- <div class="zm" id="zm"><span class="zt" id="zt"></span><div class="zb"><button id="zo" aria-label="Alejar">−</button><button id="zi" aria-label="Acercar">+</button><button id="zx" aria-label="Cerrar">×</button></div><img id="zimg" alt="Página ampliada" draggable="false"></div>
+ </div>
 </section>
 <script src="js/page-flip.browser.js"></script>
 
@@ -313,17 +316,17 @@ const LINKS = {
  "inv_pdf": "pdf/13_Invitacion_editable_llenable.pdf",
  "f05_pdf": "pdf/05_Reglamento_de_la_competencia.pdf",
  "gv_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
- "gv_canva": "https://canva.link/ts9okmfwgd5f5bz",
- "gh_canva": "https://canva.link/z5b1386b70ypl3t",
+ "gv_canva": "https://canva.link/igito60pln1ke88",
+ "gh_canva": "https://canva.link/pk2omcv2u1nzli8",
  "gh_pdf": "pdf/12_Gafetes_horizontales_llenable.pdf",
  "g1_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
  "g2_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
  "g3_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
- "f09_canva": "https://canva.link/t0mwdewjs4b4at3",
- "f10_canva": "https://canva.link/ai4g9gxt7pb1hv3",
- "f11a_canva": "https://canva.link/rnish9vhk247c46",
- "f11b_canva": "https://canva.link/nh4wskbd10o3gwk",
- "f11c_canva": "https://canva.link/h1qgcx7452xc69t",
+ "f09_canva": "https://canva.link/3h0u0yeqx8lq1df",
+ "f10_canva": "https://canva.link/qasaocebmkhaih6",
+ "f11a_canva": "https://canva.link/1ol20ow3ecyunm8",
+ "f11b_canva": "https://canva.link/wcm5qbmqcmai8tq",
+ "f11c_canva": "https://canva.link/j0h8n2mekmjzfiz",
     "inv_canva": "https://canva.link/4721mk5ddz1rhko",
  "logo": "descargas/Logotipo_Olimpiadas_Biblicas_2027.png",
  "cat_a": "descargas/Personaje_Infantil_A.png",
@@ -402,30 +405,45 @@ function startBook(){
 window.addEventListener('load',startBook);
 $('#pv').onclick=()=>pf&&pf.flipPrev();$('#nx').onclick=()=>pf&&pf.flipNext();
 tb.onclick=e=>{const b=e.target.closest('button');if(b&&pf){near(+b.dataset.p);pf.turnToPage(+b.dataset.p);upd(+b.dataset.p)}};
-document.addEventListener('keydown',e=>{if($('#zm').classList.contains('on')){if(e.key=='Escape')zClose();return}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&mv.classList.contains('fs')){fsToggle(false);return}
  const r=$('#bkw').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&pf){if(e.key=='ArrowRight')pf.flipNext();if(e.key=='ArrowLeft')pf.flipPrev()}});
 /* protección básica: sin clic derecho, sin arrastrar, aviso al usar Imprimir pantalla */
 ['contextmenu','dragstart','selectstart','copy'].forEach(ev=>$('#manual').addEventListener(ev,e=>e.preventDefault()));
 document.addEventListener('keyup',e=>{if(e.key=='PrintScreen'){try{navigator.clipboard.writeText('')}catch(x){}const v=$('#pvx');v.classList.add('on');setTimeout(()=>v.classList.remove('on'),2500)}});
-/* lupa */
-const zm=$('#zm'),zi=$('#zimg');let zs=1,zx=0,zy=0,base=1;
-function zApply(){zi.style.transform=`translate(${zx}px,${zy}px) scale(${zs*base})`}
-function zOpen(){const k=cur;zm.style.top=($('#manual').offsetTop)+'px';zm.style.height=$('#manual').offsetHeight+'px';
- $('#zt').textContent=`Página ${k+1}`;zi.onload=()=>{const W=zm.clientWidth,H=zm.clientHeight;base=Math.min(W/zi.naturalWidth,(H-20)/zi.naturalHeight);zs=1;zx=-zi.naturalWidth*base/2;zy=-zi.naturalHeight*base/2;zApply()};zi.src=src(k+1);zm.classList.add('on');
- const r=zm.getBoundingClientRect();if(r.top<0||r.top>innerHeight)zm.scrollIntoView({block:'start'})}
-function zClose(){zm.classList.remove('on')}
-function zBy(f,cx,cy){const r=zm.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ox=cx-r.width/2,oy=cy-r.height/2;const ns=Math.min(5,Math.max(1,zs*f));const k=ns/zs;zx=ox-(ox-zx)*k;zy=oy-(oy-zy)*k;zs=ns;zApply()}
-$('#zbt').onclick=zOpen;$('#zx').onclick=zClose;$('#zi').onclick=()=>zBy(1.4);$('#zo').onclick=()=>zBy(1/1.4);
-zm.addEventListener('wheel',e=>{e.preventDefault();const r=zm.getBoundingClientRect();zBy(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-const pts=new Map();let pd=0;
-zm.addEventListener('pointerdown',e=>{if(e.target.closest('.zb'))return;zm.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])});
-zm.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
- if(pts.size==1){zx+=e.clientX-p[0];zy+=e.clientY-p[1];zApply()}
+/* zoom dentro del mismo cuadro + pantalla completa */
+const mv=$('#mv'),bkw=$('#bkw'),bz=$('#bz'),pan=$('#pan');let s0=1,zs=1,tx=0,ty=0,tx0=0,ty0=0;
+function geo(){const b=book;return {bx:b.offsetLeft,by:b.offsetTop,bw:b.offsetWidth,bh:b.offsetHeight,W:bkw.clientWidth,H:bkw.clientHeight}}
+function clampT(){const g=geo(),S=s0*zs;const L=g.bx*S,R=(g.bx+g.bw)*S,T=g.by*S,B=(g.by+g.bh)*S;
+ if(R-L<=g.W)tx=(g.W-(R-L))/2-L;else tx=Math.min(-L,Math.max(g.W-R,tx));
+ if(B-T<=g.H)ty=(g.H-(B-T))/2-T;else ty=Math.min(-T,Math.max(g.H-B,ty))}
+function zApply(){clampT();bz.style.transform=(s0*zs==1&&tx==0&&ty==0)?'':`translate(${tx}px,${ty}px) scale(${s0*zs})`;
+ bkw.classList.toggle('zd',zs>1.01);$('#zl').textContent=Math.round(zs*100)+'%';$('#zo').disabled=zs<=1.01;$('#zi').disabled=zs>=3.99}
+function fit(){const fs=mv.classList.contains('fs');bz.style.transform='';const g=geo();
+ if(fs&&g.bw&&g.bh){s0=Math.min(g.W/g.bw,g.H/g.bh);}else s0=1;
+ if(!fs){tx=ty=0}zApply()}
+function zBy(f,cx,cy){const g=geo();cx=cx??g.W/2;cy=cy??g.H/2;const S=s0*zs;const nz=Math.min(4,Math.max(1,zs*f));const k=nz/zs;
+ tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;zs=nz;zApply()}
+$('#zi').onclick=()=>zBy(1.5);$('#zo').onclick=()=>zBy(1/1.5);
+bkw.addEventListener('wheel',e=>{if(zs<=1.01&&!e.ctrlKey)return;e.preventDefault();const r=bkw.getBoundingClientRect();zBy(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let pd=0,lastTap=0;
+pan.addEventListener('pointerdown',e=>{pan.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ const now=Date.now();if(pts.size==1&&now-lastTap<300){const r=bkw.getBoundingClientRect();zBy(1/zs,e.clientX-r.left,e.clientY-r.top)}lastTap=now});
+pan.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+ if(pts.size==1){tx+=e.clientX-p[0];ty+=e.clientY-p[1];zApply()}
  pts.set(e.pointerId,[e.clientX,e.clientY]);
- if(pts.size==2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){const r=zm.getBoundingClientRect();zBy(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}pd=d}});
-['pointerup','pointercancel'].forEach(ev=>zm.addEventListener(ev,e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0}));
-zm.addEventListener('dblclick',e=>{const r=zm.getBoundingClientRect();zBy(zs>1.5?1/zs:2.2,e.clientX-r.left,e.clientY-r.top)});
-zm.addEventListener('contextmenu',e=>e.preventDefault());
+ if(pts.size==2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){const r=bkw.getBoundingClientRect();zBy(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}pd=d}});
+['pointerup','pointercancel'].forEach(ev=>pan.addEventListener(ev,e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0}));
+function fsToggle(on){const was=mv.classList.contains('fs');on=on??!was;
+ if(on&&!was){const r=mv.requestFullscreen?mv.requestFullscreen().catch(()=>null):null;
+  if(window.top!==window&&!mv.requestFullscreen){window.open(location.href.split('#')[0].split('?')[0]+'?visor=1&p='+cur,'_blank');return}
+  mv.classList.add('fs');$('#fst').textContent='Salir'}
+ if(!on&&was){mv.classList.remove('fs');$('#fst').textContent='Pantalla completa';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(document.body.classList.contains('visor'))window.close()}
+ zs=1;setTimeout(fit,60);setTimeout(fit,400)}
+$('#fsb').onclick=()=>{if(window.top!==window&&!document.fullscreenEnabled){window.open(location.href.split('#')[0].split('?')[0]+'?visor=1&p='+cur,'_blank');return}fsToggle()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&mv.classList.contains('fs')&&!document.body.classList.contains('visor'))fsToggle(false);else setTimeout(fit,80)});
+new ResizeObserver(()=>fit()).observe(bkw);
+if(/[?&]visor=1/.test(location.search)){document.body.classList.add('visor');mv.classList.add('fs');$('#fst').textContent='Cerrar';
+ const p=+(location.search.match(/[?&]p=(\d+)/)||[])[1]||0;window.addEventListener('load',()=>setTimeout(()=>{if(pf&&p){near(p);pf.turnToPage(p);upd(p)}fit()},300))}
 
 /* guías */
 const GD=[['Infantil A','4 a 6 años','cat_a','#9F241D',10,15,50],['Infantil B','7 a 9 años','cat_b','#D94A24',15,20,50],['Infantil C','10 a 12 años','cat_c','#C9671F',20,25,50],['Maestros guías','Adultos','cat_h','#451A16',35,40,75]];
