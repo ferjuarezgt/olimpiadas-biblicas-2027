@@ -42,21 +42,22 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
 <style>
 .hero{position:relative;min-height:760px;display:grid;place-items:center;text-align:center;color:var(--crema);overflow:hidden;background:linear-gradient(160deg,#D94A24 0%,#9F241D 55%,#6e1a14 100%);padding:40px 16px 150px}
 .hero svg.rg{position:absolute;left:50%;top:44%;width:1500px;height:1500px;transform:translate(-50%,-50%);pointer-events:none}
-.rg circle{fill:none;stroke:#F48B35;stroke-width:7;opacity:.3;transform-origin:750px 750px;animation:pul 4s ease-in-out infinite}
-@keyframes pul{50%{opacity:.08;transform:scale(1.04)}}
-.sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE1A0,#F7A13E 55%,#D9661C);box-shadow:inset -10px -14px 24px rgba(110,26,20,.35);animation:fl 7s ease-in-out infinite}
+.rg circle{fill:none;stroke:#F48B35;stroke-width:7;opacity:.3;animation:pul 4s ease-in-out infinite}
+@keyframes pul{50%{opacity:.08}}
+.hero.off *{animation-play-state:paused!important}
+.sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE1A0,#F7A13E 55%,#D9661C);animation:fl 7s ease-in-out infinite;will-change:transform}
 @keyframes fl{50%{transform:translateY(-22px)}}
 .hero .in{position:relative;z-index:2;max-width:780px}
 .hero .ey{font-weight:800;letter-spacing:.32em;font-size:13px;color:var(--ama);text-transform:uppercase}
-.hero .lg{width:min(440px,78vw);margin:22px auto 0;filter:drop-shadow(0 18px 30px rgba(60,10,5,.5));animation:fl 6s ease-in-out infinite}
+.hero .lgw{position:relative;width:min(440px,78vw);margin:22px auto 0;animation:fl 6s ease-in-out infinite;will-change:transform}.hero .lgw::after{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:14%;border-radius:50%;background:rgba(60,10,5,.35);z-index:-1}.hero .lg{width:100%}
 .hero h1{font-size:clamp(30px,4.4vw,44px);color:var(--ama);margin-top:4px}
 .hero p.v{font-style:italic;font-weight:500;max-width:520px;margin:8px auto 22px;opacity:.95}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .hero .k{position:absolute;bottom:58px;z-index:3;height:clamp(170px,26vw,300px)}
-.hero .k.l{left:max(2vw,4px);animation:run 1.6s ease-in-out infinite}.hero .k.r{right:max(2vw,4px);animation:run 1.6s ease-in-out infinite .8s}
+.hero .k{will-change:transform}.hero .k.l{left:max(2vw,4px);animation:run 1.6s ease-in-out infinite}.hero .k.r{right:max(2vw,4px);animation:run 1.6s ease-in-out infinite .8s}
 @keyframes run{50%{transform:translateY(-10px) rotate(-1.5deg)}}
 .hero .wv{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;z-index:2}
-@media(max-width:700px){.hero .k{height:130px;bottom:48px}.hero{padding-bottom:180px}.sph{opacity:.5;transform:scale(.55)}.sph:nth-of-type(2),.sph:nth-of-type(4){display:none}}
+@media(max-width:700px){.hero .k{height:130px;bottom:48px}.hero{padding-bottom:180px}.sph{opacity:.6;width:60px!important;height:60px!important}.sph:nth-of-type(2),.sph:nth-of-type(3),.sph:nth-of-type(4){display:none}.rg circle:nth-child(n+7){display:none}.rg circle{animation-duration:6s}}
 </style>
 <header class="hero" id="inicio">
  <svg class="rg" viewBox="0 0 1500 1500" aria-hidden="true" id="rings"></svg>
@@ -64,7 +65,7 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
  <span class="sph" style="width:46px;height:46px;right:20%;top:58%;animation-delay:-4s"></span><span class="sph" style="width:90px;height:90px;left:20%;bottom:24%;animation-delay:-1s"></span>
  <div class="in">
   <div class="ey">ECMI Guatemala presenta</div>
-  <img class="lg" src="img/ch/logo_olimpiadas.webp" alt="Logotipo Olimpiadas Bíblicas 2027, Enciende tu fe">
+  <div class="lgw"><img class="lg" src="img/ch/logo_olimpiadas.webp" alt="Logotipo Olimpiadas Bíblicas 2027, Enciende tu fe"></div>
   <p class="v">“Así que la fe es por el oír, y el oír, por la palabra de Dios”. Romanos 10:17 (RVR1960)</p>
   <div class="cta"><a class="btn b1" href="#guias">Comienza a prepararte</a><a class="btn b2" href="#recursos">Recursos descargables</a></div>
  </div>
@@ -113,27 +114,36 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
 
 <style>
 .niv{background:var(--bg2)}
-.pod{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:340px;margin-top:30px}
-.st{border:0;cursor:pointer;color:var(--crema);border-radius:22px 6px 0 0;padding:14px 8px;text-align:center;font-family:Montserrat;display:flex;flex-direction:column;justify-content:flex-start;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1),filter .2s,transform .2s}
-.st strong{font:400 52px/1 "Bebas Neue"}.st b{font:400 22px/1 "Bebas Neue";letter-spacing:.04em}.st small{font-size:12.5px;font-weight:600;opacity:.9}
-.st:hover{filter:brightness(1.08)}.st b{overflow-wrap:anywhere}.st.on{transform:translateY(-8px);box-shadow:0 0 0 4px var(--ama)}
-.bk{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
-.bk span{padding:10px 18px;border-radius:22px 6px 22px 6px;font-weight:700;background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--line);transition:all .35s}
-.bk span.on{background:var(--vino);color:#fff;box-shadow:0 4px 0 var(--cafe)}.bk span.nw{background:var(--ama);color:var(--cafe);box-shadow:0 4px 0 #c9871f}
-.bkt{font-weight:700;color:var(--ink);margin-top:26px}
-.fin{margin-top:40px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--ama);color:var(--cafe);border-radius:40px 10px 40px 10px;padding:22px 30px}
+.rt{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
+.rt::before{content:"";position:absolute;left:4%;right:4%;top:38px;border-top:4px dashed #F2C48F;z-index:0}
+.lv{position:relative;z-index:1;display:flex;flex-direction:column;background:var(--card);border-radius:26px 6px 26px 6px;box-shadow:0 0 0 1.5px var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.lv:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--c),0 16px 30px rgba(159,36,29,.14)}
+.lv .hd2{background:var(--c);color:#fff;padding:12px 14px 14px;display:flex;align-items:center;gap:10px}
+.lv .hd2 strong{flex:none;width:52px;height:52px;border-radius:50%;background:#FFFAF2;color:var(--c);display:grid;place-items:center;font:400 34px/1 "Bebas Neue";padding-top:3px;box-shadow:0 0 0 4px rgba(255,250,242,.25)}
+.lv .hd2 b{font:400 25px/1 "Bebas Neue";letter-spacing:.03em;display:block}.lv .hd2 small{font-size:12px;font-weight:600;opacity:.9}
+.lv .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lv h5{margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.lv ol{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.lv li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--mut)}
+.lv li::before{content:"";width:12px;height:15px;flex:none;border-radius:2px 3px 3px 2px;background:#E9C9A6;box-shadow:inset 3px 0 0 rgba(69,26,22,.25)}
+.lv li.nw{color:var(--ink);font-weight:800}.lv li.nw::before{background:var(--c)}
+.lv li.nw::after{content:"nuevo";font-size:10px;font-weight:800;color:#fff;background:var(--c);padding:1px 7px;border-radius:8px;margin-left:auto}
+.lv p{margin:2px 0 0;font-size:13.5px;line-height:1.45}
+.lv .av{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--c);background:var(--bg2);border-radius:12px 4px 12px 4px;padding:8px 10px}
+.rep{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border-radius:28px 8px 28px 8px;padding:14px 20px;box-shadow:0 0 0 1.5px var(--line)}
+.rep p{margin:0;flex:1 1 260px;font-weight:600}.rep .ch{display:flex;gap:8px}.rep .ch img{height:70px}
+.fin{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--ama);color:var(--cafe);border-radius:40px 10px 40px 10px;padding:22px 30px}
 .fin img{height:96px}.fin h3{font-size:40px}.fin p{margin:2px 0 0;font-weight:600}
 .fin .n{display:flex;gap:22px;text-align:center}.fin .n strong{display:block;font:400 48px/1 "Bebas Neue";color:var(--vino)}.fin .n span{font-size:13px;font-weight:700}
-@media(max-width:760px){.pod{height:300px;gap:5px}.st{padding:10px 2px}.st strong{font-size:36px}.st b{font-size:13px;letter-spacing:0}.st small{display:none}.fin{grid-template-columns:1fr;text-align:center}.fin img{margin:auto}.fin .n{justify-content:center}}
+@media(max-width:1100px){.rt{grid-template-columns:1fr;gap:16px;padding-left:26px}.rt::before{left:24px;right:auto;top:20px;bottom:20px;border-top:0;border-left:4px dashed #F2C48F}.lv{margin-left:18px}.lv::before{content:"";position:absolute}}
+@media(max-width:760px){.fin{grid-template-columns:1fr;text-align:center}.fin img{margin:auto}.fin .n{justify-content:center}}
 </style>
 <section class="band niv" id="niveles">
  <div class="wrap">
   <h2 class="rv">Cinco niveles, un camino</h2>
-  <p class="lead rv">Las Olimpiadas se realizan desde la iglesia local hasta la final nacional. En cada nivel se agrega un libro del Pentateuco al contenido de los niveles anteriores. Toca un nivel para ver qué libros se estudian.</p>
-  <div class="pod" id="pod"></div>
-  <p class="bkt" id="bkt"></p>
-  <div class="bk" id="bk"></div>
-  <p class="lead" style="font-size:15px">De cada uno de los primeros cuatro niveles clasifican cuatro representantes: un niño de 4 a 6 años, uno de 7 a 9, uno de 10 a 12 y un maestro guía.</p>
+  <p class="lead rv">Las Olimpiadas Bíblicas se realizan desde la iglesia local hasta la final nacional. En cada nivel se agrega un libro del Pentateuco al contenido de los niveles anteriores.</p>
+  <div class="rt" id="rt"></div>
+  <div class="rep rv"><div class="ch"><img src="img/ch/cat_a.webp" alt=""><img src="img/ch/cat_b.webp" alt=""><img src="img/ch/cat_c.webp" alt=""><img src="img/ch/cat_h.webp" alt=""></div><p>De cada uno de los primeros cuatro niveles clasifican cuatro representantes: un niño de 4 a 6 años, uno de 7 a 9, uno de 10 a 12 y un maestro guía.</p></div>
   <div class="fin rv"><img src="img/ic/competencia.webp" alt=""><div><h3>Final nacional</h3><p>14 de agosto de 2027 · Pentateuco completo</p></div><div class="n"><div><strong>12</strong><span>territorios</span></div><div><strong>48</strong><span>representantes</span></div></div></div>
  </div>
 </section>
@@ -156,40 +166,46 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
   <div class="lz">
    <div class="lzc rv"><img class="f" src="img/ic/flama.webp" alt=""><div class="d">09 de enero de 2027</div><p><b style="color:#fff">Olimpiadas Bíblicas ECMI 2027</b></p><p>Presentación oficial de las Olimpiadas Bíblicas: la temática, la dinámica y los recursos de esta edición.</p></div>
    <div class="rv"><div class="vid"><div><div class="pl"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#451A16"/></svg></div><b style="font:400 28px 'Bebas Neue';letter-spacing:.04em">Grabación del lanzamiento</b><br><small style="opacity:.8">Disponible próximamente</small></div></div>
-    <div class="fl"><img src="img/ic/tecnologia.webp" alt=""><div><b>Presentación utilizada en el lanzamiento</b><small>Material de consulta · PDF</small></div><button class="btn b3 dl" data-k="presentacion">Descargar</button></div></div>
+    <div class="fl"><img src="img/ic/tecnologia.webp" alt=""><div><b>Presentación utilizada en el lanzamiento</b><small>Material de consulta · PDF</small></div><span class="soon" style="margin:0;padding:8px 12px;font-size:13px">Próximamente</span></div></div>
   </div>
  </div>
 </section>
 
 <style>
 .man{background:var(--cafe);color:var(--crema)}.man .lead{color:#f3d9c9}
-.vw{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:30px}
-.pg{position:relative;aspect-ratio:8.5/11;max-height:900px;margin:auto;width:100%;max-width:620px;perspective:1600px}
-.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none;background:#fff;transition:transform .45s ease,opacity .45s}
-.pg img.out{transform:rotateY(-70deg);opacity:0;transform-origin:left center}
-.nb{width:56px;height:56px;border-radius:50%;border:0;background:var(--ama);color:var(--cafe);cursor:pointer;display:grid;place-items:center}.nb:disabled{opacity:.35;cursor:default}
-.ctl{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.ctl input{width:min(420px,70vw);accent-color:var(--ama)}.ctl b{font:400 24px "Bebas Neue";letter-spacing:.05em;min-width:110px;text-align:center}
+.bkw{position:relative;margin:26px auto 0;max-width:1180px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#book{margin:0 auto}
+.pgx{background:#fff;overflow:hidden}.pgx img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.wm{position:absolute;inset:0;pointer-events:none;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Ctext x='10' y='130' transform='rotate(-24 160 110)' font-family='Montserrat,Arial' font-size='15' font-weight='700' fill='%23451A16' fill-opacity='.07'%3EECMI Guatemala · Solo lectura%3C/text%3E%3C/svg%3E")}
+.mc{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mc button{min-width:48px;height:48px;border-radius:24px;border:0;background:var(--ama);color:var(--cafe);cursor:pointer;font:700 14px Montserrat;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
+.mc button:disabled{opacity:.35;cursor:default}.mc b{font:400 24px "Bebas Neue";letter-spacing:.05em;min-width:150px;text-align:center}
 .tb{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;margin-top:8px}
 .tb button{flex:none;width:62px;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;opacity:.55;scroll-snap-align:center;background:#fff;outline:2px solid transparent}
-.tb button.on{opacity:1;outline-color:var(--ama)}.tb img{width:62px;aspect-ratio:8.5/11;object-fit:cover}
-.ro{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--ama);margin-top:10px}
-@media(max-width:600px){.vw{grid-template-columns:1fr}.vw .nb{display:none}}
+.tb button.on{opacity:1;outline-color:var(--ama)}.tb img{width:62px;aspect-ratio:8.5/11;object-fit:cover;pointer-events:none}
+.zm{position:absolute;left:0;top:0;width:100%;z-index:90;background:rgba(20,8,6,.96);display:none;overflow:hidden;touch-action:none}
+.zm.on{display:block}.zm img{position:absolute;left:50%;top:50%;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;cursor:grab;background:#fff}
+.zm .zb{position:absolute;right:14px;top:14px;display:flex;gap:8px;z-index:2}
+.zm .zb button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ama);color:var(--cafe);font:800 22px Montserrat;cursor:pointer}
+.zm .zt{position:absolute;left:16px;top:22px;color:var(--ama);font:400 22px "Bebas Neue";letter-spacing:.05em;z-index:2}
+.pv{position:absolute;inset:0;z-index:95;background:var(--cafe);color:var(--ama);display:none;place-items:center;font:400 28px "Bebas Neue";text-align:center;padding:20px}.pv.on{display:grid}
 </style>
 <section class="band man" id="manual">
  <div class="wrap">
   <h2 class="rv">Manual oficial</h2>
-  <p class="lead rv">Consulta el manual completo en línea. Pasa las páginas con los botones, con las flechas del teclado o deslizando en tu celular.</p>
-  <div class="ro">● Versión de lectura en línea</div>
-  <div class="vw">
-   <button class="nb" id="pv" aria-label="Página anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-   <div class="pg" id="pg"><img id="pi" alt="Página del manual" draggable="false"></div>
-   <button class="nb" id="nx" aria-label="Página siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <div class="ctl"><input type="range" id="sl" min="1" value="1" aria-label="Ir a página"><b id="pn"></b></div>
+  <p class="lead rv">Hojea el manual como una revista. Pasa las páginas con las flechas, arrastrando la esquina o deslizando en tu celular, y usa la lupa para ampliar cualquier página.</p>
+ </div>
+ <div class="bkw" id="bkw"><div id="book"></div><div class="wm"></div><div class="pv" id="pvx">Contenido protegido · Solo lectura en línea</div></div>
+ <div class="wrap">
+  <div class="mc"><button id="pv" aria-label="Página anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <b id="pn">Portada</b>
+  <button id="nx" aria-label="Página siguiente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="zbt" aria-label="Ampliar página"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5M10 7v6M7 10h6"/></svg>Ampliar</button></div>
   <div class="tb" id="tb"></div>
  </div>
+ <div class="zm" id="zm"><span class="zt" id="zt"></span><div class="zb"><button id="zo" aria-label="Alejar">−</button><button id="zi" aria-label="Acercar">+</button><button id="zx" aria-label="Cerrar">×</button></div><img id="zimg" alt="Página ampliada" draggable="false"></div>
 </section>
+<script src="js/page-flip.browser.js"></script>
 
 <style>
 .gd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
@@ -198,7 +214,7 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
 .gc img{height:120px;object-fit:contain;margin:4px auto 0}.gc h3{font-size:32px;color:var(--c)}.gc .a{font-weight:700;color:var(--mut);margin-top:-4px}
 .gc ul{list-style:none;padding:12px 0;margin:6px 0;border-top:1.5px dashed var(--line);display:grid;gap:4px;font-size:15px}
 .gc ul b{font:400 24px/1 "Bebas Neue";color:var(--c);margin-right:6px}
-.gc .btn{justify-content:center;width:100%}.gc .b3{background:var(--c)}
+.gc .btn{justify-content:center;width:100%}.soon{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--mut);background:var(--bg2);border:1.5px dashed var(--line);border-radius:18px 4px 18px 4px;padding:12px 10px;margin-top:4px}.gc .b3{background:var(--c)}
 .rvr{margin-top:22px;text-align:center;font-weight:600;color:var(--mut)}
 @media(max-width:900px){.gd{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.gd{grid-template-columns:1fr}}
 </style>
@@ -232,7 +248,7 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
 .icg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:14px}
 .icg button{border:0;background:var(--card);border-radius:18px 4px 18px 4px;box-shadow:inset 0 0 0 1.5px var(--line);padding:10px 6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11.5px Montserrat;color:var(--ink);position:relative}
 .icg img{width:62px;height:62px;object-fit:contain;transition:transform .25s}.icg button:hover img{transform:translateY(-4px) scale(1.08)}
-.icg button::after{content:"↓";position:absolute;top:6px;right:8px;font-weight:800;color:var(--nar);opacity:0;transition:opacity .2s}.icg button:hover::after{opacity:1}
+.icg button::after{content:"⤢";position:absolute;top:6px;right:8px;font-weight:800;color:var(--nar);opacity:0;transition:opacity .2s}.icg button:hover::after{opacity:1}
 .vl{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden}
 .sub{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}.sub h4{margin:0;font:400 24px "Bebas Neue";letter-spacing:.04em;color:var(--vino)}
 @media(max-width:900px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}.mo{grid-template-columns:repeat(3,minmax(0,1fr))}.icg{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:600px){.ls{grid-template-columns:1fr}.mo{grid-template-columns:repeat(2,minmax(0,1fr))}.icg{grid-template-columns:repeat(3,minmax(0,1fr))}.gh span{display:none}.gh h3{font-size:24px}.it{flex-wrap:wrap}.bt .btn{flex:1 1 auto;justify-content:center}}
@@ -256,7 +272,12 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
 .toast{visibility:hidden;transition:opacity .3s}.toast.on{opacity:1;visibility:visible}
 .lb{position:absolute;left:0;top:0;width:100%;background:rgba(27,11,9,.9);z-index:80;display:none}.lb.on{display:block}.lb .bx{position:absolute;left:50%;transform:translateX(-50%);width:min(94%,1000px);text-align:center}
 .lb img{max-height:none;max-width:min(92vw,900px);border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lb button{position:absolute;top:-56px;right:0;width:48px;height:48px;border-radius:50%;border:0;background:var(--ama);font-size:22px;font-weight:800;cursor:pointer;color:var(--cafe)}
+.lb button.x{position:absolute;top:-56px;right:0}.lb button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ama);font-size:22px;font-weight:800;cursor:pointer;color:var(--cafe)}
+.lb .lbs{display:flex;align-items:center;gap:10px}.lb .lbf{flex:1;display:grid;place-items:center;min-height:300px}
+.lb .lbf img{max-height:640px;max-width:100%;object-fit:contain;background:transparent;box-shadow:none;border-radius:8px}.lb .lbf img.pg{background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .lbf.chk img{background:repeating-conic-gradient(#3a1a14 0 25%,#2c120e 0 50%) 0 0/24px 24px}
+.lb button.ar{position:static;width:48px;height:48px;flex:none}.lb button.ar[hidden]{visibility:hidden;display:block}
+.lb .lbc .btn{width:auto;height:auto;min-height:46px;border-radius:24px 6px 24px 6px;font-size:15px;padding:10px 22px}.lb .lbc{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .lb p{color:var(--crema);font-weight:700;margin:12px 0 0}.lb img{margin:0 auto;width:auto;max-width:100%}.lb a.op{display:inline-flex;margin-top:12px}
 </style>
 <footer class="ft">
@@ -267,7 +288,9 @@ h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
  </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista previa"><div class="bx" id="lbb"><button id="lbx" aria-label="Cerrar">×</button><img id="lbi" alt=""><p id="lbt"></p></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista ampliada"><div class="bx" id="lbb"><button class="x" id="lbx" aria-label="Cerrar">×</button>
+<div class="lbs"><button class="ar" id="lbp" aria-label="Anterior">‹</button><div class="lbf"><img id="lbi" alt=""></div><button class="ar" id="lbn" aria-label="Siguiente">›</button></div>
+<p id="lbt"></p><div class="lbc" id="lbc"></div></div></div>
 
 <script>
 {
@@ -333,7 +356,10 @@ const LINKS = {
 const $=s=>document.querySelector(s);
 const toast=$('#toast');let tt;
 function say(t,el){toast.textContent=t;const r=el?el.getBoundingClientRect():{top:20};toast.style.top=Math.max(8,r.top+scrollY-58)+'px';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)}
-function go(k,name,el){const v=LINKS[k];if(v){const a=document.createElement('a');a.href=v;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else say('Disponible próximamente: «'+name+'».',el)}
+function go(k,name,el){const v=LINKS[k];if(!v){say('Disponible próximamente: «'+name+'».',el);return}
+ const a=document.createElement('a');a.href=v;
+ if(/^https?:/.test(v)){a.target='_blank';a.rel='noopener'}else{a.download=v.split('/').pop();say('Descargando «'+name+'»…',el)}
+ document.body.appendChild(a);a.click();a.remove()}
 
 /* anillos del héroe */
 $('#rings').innerHTML=Array.from({length:12},(_,i)=>`<circle cx="750" cy="750" r="${90+i*55}" style="animation-delay:${-i*.33}s"/>`).join('');
@@ -344,39 +370,68 @@ $('#cats').innerHTML=CATS.map(c=>`<div class="ct rv" style="background:${c[3]}">
 
 /* niveles */
 const BOOKS=['Génesis','Éxodo','Levítico','Números','Deuteronomio'];
-const NIV=[['Local','#451A16'],['Distrital','#9F241D'],['Regional','#C4371F'],['Territorial','#D94A24'],['Nacional','#F48B35']];
-const pod=$('#pod');
-pod.innerHTML=NIV.map((n,i)=>`<button class="st" data-i="${i}" style="background:${n[1]}" aria-label="Nivel ${i+1}, ${n[0]}"><strong>${i+1}</strong><b>${n[0]}</b><small>${i==4?'Pentateuco completo':'+ '+BOOKS[i]}</small></button>`).join('');
-function lvl(i){pod.querySelectorAll('.st').forEach((b,j)=>b.classList.toggle('on',j==i));
- $('#bkt').textContent=`Nivel ${i+1} · ${NIV[i][0]}: se estudia${i?'n':''} ${i==4?'los cinco libros del Pentateuco':i==0?'el libro de Génesis':i+1+' libros'}`;
- $('#bk').innerHTML=BOOKS.map((b,j)=>`<span class="${j<i?'on':j==i?'nw':''}">${b}</span>`).join('')}
-pod.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)lvl(+b.dataset.i)});lvl(0);
-const grow=()=>pod.querySelectorAll('.st').forEach((b,i)=>b.style.height=(38+i*15.5)+'%');
+const P3='Los tres primeros lugares de cada categoría reciben diploma de participación y diploma del lugar obtenido.';
+const AV='Avanza el primer lugar de cada categoría, con su acreditación oficial.';
+const NIV=[['Local','Iglesia local','#451A16',P3,AV],['Distrital','Distrito','#9F241D',P3,AV],['Regional','Región','#C4371F',P3,AV],
+['Territorial','Territorio','#D94A24','Todos reciben diploma y regalo; los tres primeros lugares de cada categoría reciben medalla.',AV],
+['Nacional','Final nacional','#E07A24','Los 48 representantes reciben diploma de participación; se entregan 4 trofeos de primer lugar y 8 medallas.','Se reconoce a los ganadores de cada categoría y al territorio que representan.']];
+$('#rt').innerHTML=NIV.map((n,i)=>`<article class="lv rv" style="--c:${n[2]};transition-delay:${i*90}ms"><div class="hd2"><strong>${i+1}</strong><div><b>Nivel ${n[0].toLowerCase()}</b><small>${n[1]}</small></div></div>
+<div class="bd"><div><h5>Se estudia</h5><ol>${BOOKS.slice(0,i+1).map((b,j)=>`<li class="${j==i?'nw':''}">${b}</li>`).join('')}</ol></div>
+<div><h5>Premiación</h5><p>${n[3]}</p></div><div class="av">${n[4]}</div></div></article>`).join('');
 
 /* manual */
-const N=82,pi=$('#pi'),sl=$('#sl'),tb=$('#tb');let cur=1;sl.max=N;
-const src=n=>`img/man/p${String(n).padStart(2,'0')}.webp`;
-tb.innerHTML=Array.from({length:N},(_,i)=>`<button data-p="${i+1}" aria-label="Página ${i+1}"><img loading="lazy" src="img/man/t/p${String(i+1).padStart(2,'0')}.webp" alt="" draggable="false"></button>`).join('');
-function page(n,anim){n=Math.max(1,Math.min(N,n));if(n==cur&&pi.src)return;const fwd=n>cur;cur=n;
- const set=()=>{pi.src=src(n);pi.classList.remove('out')};
- if(anim){pi.classList.add('out');setTimeout(set,220)}else set();
- sl.value=n;$('#pn').textContent=`Página ${n} de ${N}`;$('#pv').disabled=n==1;$('#nx').disabled=n==N;
- tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.p==n));
- const t=tb.querySelector(`[data-p="${n}"]`);if(t&&anim)tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+31,behavior:'smooth'});
- if(n<N){const im=new Image();im.src=src(n+1)}}
-pi.src=src(1);page(1);
-$('#pv').onclick=()=>page(cur-1,1);$('#nx').onclick=()=>page(cur+1,1);sl.oninput=()=>page(+sl.value,1);
-tb.onclick=e=>{const b=e.target.closest('button');if(b)page(+b.dataset.p,1)};
-pi.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{if(document.activeElement&&/INPUT/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')page(cur+1,1);if(e.key=='ArrowLeft')page(cur-1,1)});
-let x0=null;$('#pg').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-$('#pg').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)page(cur+(dx<0?1:-1),1);x0=null});
+const N=82,src=n=>`img/man/p${String(n).padStart(2,'0')}.webp`,tsrc=n=>`img/man/t/p${String(n).padStart(2,'0')}.webp`;
+const book=$('#book'),tb=$('#tb');
+book.innerHTML=Array.from({length:N},(_,i)=>`<div class="pgx" data-density="${i==0||i==N-1?'hard':'soft'}"><img data-i="${i+1}" alt="Página ${i+1}" draggable="false"></div>`).join('');
+tb.innerHTML=Array.from({length:N},(_,i)=>`<button data-p="${i}" aria-label="Página ${i+1}"><img loading="lazy" src="${tsrc(i+1)}" alt="" draggable="false"></button>`).join('');
+const imgs=[...book.querySelectorAll('img')];
+const near=k=>{for(let d=-3;d<=5;d++){const im=imgs[k+d];if(im&&!im.src)im.src=src(k+d+1)}};
+near(0);
+let pf=null,cur=0;
+function upd(k){cur=k;near(k);const sp=pf&&pf.getOrientation&&pf.getOrientation()=='landscape'&&k>0&&k<N-1;
+ const L=k%2?k:k-1;$('#pn').textContent=k==0?'Portada':sp?`Páginas ${L+1}–${Math.min(L+2,N)} de ${N}`:`Página ${k+1} de ${N}`;
+ $('#pv').disabled=k==0;$('#nx').disabled=k>=N-1;
+ tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.p==k||(sp&&+b.dataset.p==k+1)));
+ const t=tb.querySelector(`[data-p="${k}"]`);if(t)tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+31,behavior:'smooth'})}
+function startBook(){
+ if(!window.St||!St.PageFlip){book.innerHTML='<p style="text-align:center">No se pudo cargar el visor. Recarga la página.</p>';return}
+ const W=Math.min(560,Math.floor((document.documentElement.clientWidth-40)));
+ pf=new St.PageFlip(book,{width:550,height:712,size:'stretch',minWidth:260,maxWidth:620,minHeight:336,maxHeight:802,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.35,flippingTime:700,drawShadow:true});
+ pf.loadFromHTML(book.querySelectorAll('.pgx'));
+ pf.on('flip',e=>upd(e.data));pf.on('changeOrientation',()=>upd(pf.getCurrentPageIndex()));upd(0)}
+window.addEventListener('load',startBook);
+$('#pv').onclick=()=>pf&&pf.flipPrev();$('#nx').onclick=()=>pf&&pf.flipNext();
+tb.onclick=e=>{const b=e.target.closest('button');if(b&&pf){near(+b.dataset.p);pf.turnToPage(+b.dataset.p);upd(+b.dataset.p)}};
+document.addEventListener('keydown',e=>{if($('#zm').classList.contains('on')){if(e.key=='Escape')zClose();return}
+ const r=$('#bkw').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&pf){if(e.key=='ArrowRight')pf.flipNext();if(e.key=='ArrowLeft')pf.flipPrev()}});
+/* protección básica: sin clic derecho, sin arrastrar, aviso al usar Imprimir pantalla */
+['contextmenu','dragstart','selectstart','copy'].forEach(ev=>$('#manual').addEventListener(ev,e=>e.preventDefault()));
+document.addEventListener('keyup',e=>{if(e.key=='PrintScreen'){try{navigator.clipboard.writeText('')}catch(x){}const v=$('#pvx');v.classList.add('on');setTimeout(()=>v.classList.remove('on'),2500)}});
+/* lupa */
+const zm=$('#zm'),zi=$('#zimg');let zs=1,zx=0,zy=0,base=1;
+function zApply(){zi.style.transform=`translate(${zx}px,${zy}px) scale(${zs*base})`}
+function zOpen(){const k=cur;zm.style.top=($('#manual').offsetTop)+'px';zm.style.height=$('#manual').offsetHeight+'px';
+ $('#zt').textContent=`Página ${k+1}`;zi.onload=()=>{const W=zm.clientWidth,H=zm.clientHeight;base=Math.min(W/zi.naturalWidth,(H-20)/zi.naturalHeight);zs=1;zx=-zi.naturalWidth*base/2;zy=-zi.naturalHeight*base/2;zApply()};zi.src=src(k+1);zm.classList.add('on');
+ const r=zm.getBoundingClientRect();if(r.top<0||r.top>innerHeight)zm.scrollIntoView({block:'start'})}
+function zClose(){zm.classList.remove('on')}
+function zBy(f,cx,cy){const r=zm.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ox=cx-r.width/2,oy=cy-r.height/2;const ns=Math.min(5,Math.max(1,zs*f));const k=ns/zs;zx=ox-(ox-zx)*k;zy=oy-(oy-zy)*k;zs=ns;zApply()}
+$('#zbt').onclick=zOpen;$('#zx').onclick=zClose;$('#zi').onclick=()=>zBy(1.4);$('#zo').onclick=()=>zBy(1/1.4);
+zm.addEventListener('wheel',e=>{e.preventDefault();const r=zm.getBoundingClientRect();zBy(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let pd=0;
+zm.addEventListener('pointerdown',e=>{if(e.target.closest('.zb'))return;zm.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])});
+zm.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+ if(pts.size==1){zx+=e.clientX-p[0];zy+=e.clientY-p[1];zApply()}
+ pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size==2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){const r=zm.getBoundingClientRect();zBy(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}pd=d}});
+['pointerup','pointercancel'].forEach(ev=>zm.addEventListener(ev,e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0}));
+zm.addEventListener('dblclick',e=>{const r=zm.getBoundingClientRect();zBy(zs>1.5?1/zs:2.2,e.clientX-r.left,e.clientY-r.top)});
+zm.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* guías */
 const GD=[['Infantil A','4 a 6 años','cat_a','#9F241D',10,15,50],['Infantil B','7 a 9 años','cat_b','#D94A24',15,20,50],['Infantil C','10 a 12 años','cat_c','#C9671F',20,25,50],['Maestros guías','Adultos','cat_h','#451A16',35,40,75]];
 $('#gd').innerHTML=GD.map(g=>`<div class="gc rv" style="--c:${g[3]}"><img src="img/ch/${g[2]}.webp" alt="" loading="lazy"><h3>${g[0]}</h3><div class="a">${g[1]}</div>
 <ul><li><b>${g[4]}</b>textos a memorizar</li><li><b>${g[5]}</b>temas de estudio</li><li><b>${g[6]}</b>preguntas</li></ul>
-<button class="btn b3 dl" data-k="guia_${g[2]}_ver" data-n="Guía ${g[0]}">Consultar guía</button><button class="btn b4 dl" data-k="guia_${g[2]}_pdf" data-n="Guía ${g[0]} (PDF)">Descargar PDF</button></div>`).join('');
+${LINKS['guia_'+g[2]+'_ver']?`<button class="btn b3 dl" data-k="guia_${g[2]}_ver" data-n="Guía ${g[0]}">Consultar guía</button><button class="btn b4 dl" data-k="guia_${g[2]}_pdf" data-n="Guía ${g[0]} (PDF)">Descargar PDF</button>`:`<span class="soon">Guía disponible próximamente</span>`}</div>`).join('');
 
 /* recursos */
 const PR=(id,n,img,d,both=0)=>({id,n,img:'img/rec/'+img+'.webp',d,both});
@@ -394,30 +449,39 @@ const MO=[['logo','Logotipo oficial','img/ch/logo_olimpiadas.webp','PNG transpar
 const VIDS=[['Llama encendida','#9F241D','#F48B35'],['Ondas en capas','#D94A24','#FFC857'],['Íconos flotantes','#451A16','#F48B35'],['Aros y partículas','#9F241D','#FFC857'],['Missi y Lukas corriendo','#D94A24','#451A16'],['Celebración','#451A16','#FFC857']];
 function item(p){if(p.id[0]=='g'&&p.id.length==2)return `<div class="it"><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt"><button class="btn b3 dl" data-k="gv_pdf" data-n="Gafetes verticales">PDF vertical</button><button class="btn b3 dl" data-k="gh_pdf" data-n="Gafetes horizontales">PDF horizontal</button><button class="btn b4 dl" data-k="gv_canva" data-n="Gafetes verticales (Canva)">Canva vertical</button><button class="btn b4 dl" data-k="gh_canva" data-n="Gafetes horizontales (Canva)">Canva horizontal</button></div></div></div>`;return `<div class="it" data-g><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt">`+
  (p.both<0?`<button class="btn b3 dl" data-k="${p.id}_pdf" data-n="${p.n}">PDF</button>`:`<button class="btn b3 dl" data-k="${p.id}_pdf" data-n="${p.n}">PDF llenable</button>`+(p.both?`<button class="btn b4 dl" data-k="${p.id}_canva" data-n="${p.n} (Canva)">Editable en Canva</button>`:''))+`</div></div></div>`}
-function promo(){return `<div class="mo">`+MO.map(m=>`<div class="mi${m[4]?' w':''}"><button class="im" data-z="${m[2]}" data-t="${m[1]}" aria-label="Ampliar ${m[1]}"><img src="${m[2]}" alt="" loading="lazy"></button><b>${m[1]}</b><small>${m[3]}</small><button class="btn b3 dl" data-k="${m[0]}" data-n="${m[1]}">Descargar</button></div>`).join('')+`</div>
+function promo(){return `<div class="mo">`+MO.map(m=>`<div class="mi${m[4]?' w':''}"><button class="im" data-g="pro" data-k="${m[0]}" data-t="${m[1]}" aria-label="Ver ${m[1]}"><img src="${m[2]}" alt="" loading="lazy"></button><b>${m[1]}</b><small>${m[3]}</small><button class="btn b3 dl" data-k="${m[0]}" data-n="${m[1]}">Descargar</button></div>`).join('')+`</div>
 <div class="sub"><h4>Ilustraciones generales</h4><button class="btn b3 dl" data-k="ilustraciones_zip" data-n="Ilustraciones (ZIP)">Descargar todas (ZIP)</button></div>
-<div class="icg">`+ICONS.map(i=>`<button class="dl" data-k="ic_${i}" data-n="Ilustración ${nice(i)}"><img src="img/ic/${i}.webp" alt="" loading="lazy">${nice(i)}</button>`).join('')+`</div>`}
+<div class="icg">`+ICONS.map(i=>`<button data-g="ic" data-k="ic_${i}" data-t="${nice(i)}" aria-label="Ver ${nice(i)}"><img src="img/ic/${i}.webp" alt="" loading="lazy">${nice(i)}</button>`).join('')+`</div>`}
 function vids(){return `<p class="lead" style="font-size:15px;margin-top:14px">Videos de fondo en loop para proyectar durante las competencias. Aún no están disponibles: los publicaremos pronto.</p><div class="mo">`+VIDS.map((v,i)=>`<div class="mi"><div class="vl"><svg viewBox="0 0 160 90" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="${v[1]}"/>${Array.from({length:5},(_,j)=>`<circle cx="80" cy="45" r="${12+j*14}" fill="none" stroke="${v[2]}" stroke-opacity=".35" stroke-width="3"><animate attributeName="r" values="${12+j*14};${20+j*14};${12+j*14}" dur="${3+i*.3}s" repeatCount="indefinite"/></circle>`).join('')}<path d="M80 30c6 9 10 13 10 20a10 10 0 01-20 0c0-7 4-11 10-20z" fill="#FFC857"/></svg><span style="position:absolute;left:8px;top:8px;background:#FFC857;color:#451A16;font-size:11px;font-weight:800;padding:3px 10px;border-radius:12px 3px 12px 3px">Próximamente</span></div><b>Video ${i+1}</b><small>Aún no disponible</small></div>`).join('')+`</div>`}
 $('#flt').innerHTML=`<button class="on" data-f="all">Todos</button>`+GR.map(g=>`<button data-f="${g.k}">${g.t}</button>`).join('');
 $('#grps').innerHTML=GR.map(g=>`<div class="grp" data-k="${g.k}"><div class="gh" style="--g:${g.c}"><img src="img/ic/${g.ic}.webp" alt=""><h3>${g.t}</h3><span>${g.items?g.items.length+' recursos':g.k=='vid'?'Próximamente':'Galería'}</span></div>${g.items?`<div class="ls">${g.items.map(item).join('')}</div>`:g.k=='vid'?vids():promo()}</div>`).join('');
 $('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#flt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));
  document.querySelectorAll('.grp').forEach(g=>g.style.display=b.dataset.f=='all'||g.dataset.k==b.dataset.f?'':'none')};
 
-/* clics: descargas y vista ampliada */
-const lb=$('#lb');
+/* clics: descargas y galería */
+const lb=$('#lb');let gal=[],gi=0;
+const GAL={pro:MO.map(m=>({k:m[0],t:m[1],img:LINKS[m[0]]||m[2]})),ic:ICONS.map(i=>({k:'ic_'+i,t:nice(i),img:LINKS['ic_'+i]||`img/ic/${i}.webp`}))};
+function show(){const it=gal[gi];$('#lbi').src=it.img;$('#lbi').className=it.pg?'pg':'';$('.lbf').classList.toggle('chk',!it.pg);$('#lbt').textContent=it.t+(gal.length>1?`  ·  ${gi+1} de ${gal.length}`:'');
+ $('#lbp').hidden=$('#lbn').hidden=gal.length<2;
+ $('#lbc').innerHTML=it.k?`<button class="btn b1 dl" data-k="${it.k}" data-n="${it.t}">Descargar PNG</button>`:''}
+function openLb(list,idx,anchor){gal=list;gi=idx;show();const H=document.documentElement.scrollHeight;lb.style.height=H+'px';const r=anchor.getBoundingClientRect();
+ $('#lbb').style.top=Math.max(70,Math.min(r.top+scrollY-160,H-860))+'px';lb.classList.add('on')}
 document.addEventListener('click',e=>{const d=e.target.closest('.dl');if(d){go(d.dataset.k,d.dataset.n||'Archivo',d);return}
- const z=e.target.closest('[data-z]');if(z){$('#lbi').src=z.dataset.z;$('#lbt').textContent=z.dataset.t;const H=document.documentElement.scrollHeight;lb.style.height=H+'px';const r=z.getBoundingClientRect();$('#lbb').style.top=Math.max(70,Math.min(r.top+scrollY-120,H-900))+'px';lb.classList.add('on')}});
+ const g=e.target.closest('[data-g]');if(g){const L=GAL[g.dataset.g];openLb(L,Math.max(0,L.findIndex(x=>x.k==g.dataset.k)),g);return}
+ const z=e.target.closest('[data-z]');if(z)openLb([{t:z.dataset.t,img:z.dataset.z,pg:1}],0,z)});
 const close=()=>lb.classList.remove('on');$('#lbx').onclick=close;lb.onclick=e=>{if(e.target==lb)close()};
-document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+$('#lbp').onclick=()=>{gi=(gi-1+gal.length)%gal.length;show()};$('#lbn').onclick=()=>{gi=(gi+1)%gal.length;show()};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')$('#lbn').click();if(e.key=='ArrowLeft')$('#lbp').click()});
+let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50&&gal.length>1)(dx<0?$('#lbn'):$('#lbp')).click();sx=null});
 
 /* menú */
 
 
 /* apariciones al bajar */
-setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);setTimeout(grow,2500);
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const po=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){grow();po.disconnect()}},{threshold:.3});po.observe(pod);
+try{const ho=new IntersectionObserver(es=>$('.hero').classList.toggle('off',!es[0].isIntersecting));ho.observe($('.hero'))}catch(e){}
 }
 </script>
 </body>
