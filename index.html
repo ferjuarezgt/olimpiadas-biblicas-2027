@@ -224,7 +224,7 @@ body.visor>*:not(#manual){display:none!important}body.visor{overflow:hidden}
 <section class="band" id="guias">
  <div class="wrap">
   <h2 class="rv">Guías de estudio bíblico</h2>
-  <p class="lead rv">Selecciona tu categoría y comienza a prepararte para las Olimpiadas Bíblicas 2027. Estudia directamente desde el sitio o descarga el PDF para imprimir la guía completa.</p>
+  <p class="lead rv">Selecciona tu categoría y comienza a prepararte para las Olimpiadas Bíblicas 2027. Estudia directamente desde el sitio con el visor del manual.</p>
   <div class="gd" id="gd"></div>
   <p class="rvr">Versión bíblica oficial: Reina-Valera 1960 (RVR1960).</p>
  </div>
@@ -443,10 +443,12 @@ if(/[?&]visor=1/.test(location.search)){document.body.classList.add('visor');mv.
  const p=+(location.search.match(/[?&]p=(\d+)/)||[])[1]||0;window.addEventListener('load',()=>setTimeout(()=>{if(pf&&p){near(p);pf.turnToPage(p);upd(p)}fit()},300))}
 
 /* guías */
+// Descarga de guías en PDF desactivada por ahora. Los PDF siguen en la carpeta pdf/; cambie a true para mostrar los botones.
+const SHOW_GUIA_PDF=false;
 const GD=[['Infantil A','4 a 6 años','cat_a','#9F241D',10,15,50],['Infantil B','7 a 9 años','cat_b','#D94A24',15,20,50],['Infantil C','10 a 12 años','cat_c','#C9671F',20,25,50],['Maestros guías','Adultos','cat_h','#451A16',35,40,75]];
 $('#gd').innerHTML=GD.map(g=>`<div class="gc rv" style="--c:${g[3]}"><img src="img/ch/${g[2]}.webp" alt="" loading="lazy"><h3>${g[0]}</h3><div class="a">${g[1]}</div>
 <ul><li><b>${g[4]}</b>textos a memorizar</li><li><b>${g[5]}</b>temas de estudio</li><li><b>${g[6]}</b>preguntas</li></ul>
-${LINKS['guia_'+g[2]+'_ver']?`<button class="btn b3 dl" data-k="guia_${g[2]}_ver" data-n="Guía ${g[0]}">Consultar guía</button><button class="btn b4 dl" data-k="guia_${g[2]}_pdf" data-n="Guía ${g[0]} (PDF)">Descargar PDF</button>`:`<span class="soon">Guía disponible próximamente</span>`}</div>`).join('');
+${LINKS['guia_'+g[2]+'_ver']?`<button class="btn b3 dl" data-k="guia_${g[2]}_ver" data-n="Guía ${g[0]}">Consultar guía</button>${SHOW_GUIA_PDF?`<button class="btn b4 dl" data-k="guia_${g[2]}_pdf" data-n="Guía ${g[0]} (PDF)">Descargar PDF</button>`:''}`:`<span class="soon">Guía disponible próximamente</span>`}</div>`).join('');
 
 /* recursos */
 const PR=(id,n,img,d,both=0)=>({id,n,img:'img/rec/'+img+'.webp',d,both});
