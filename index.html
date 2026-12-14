@@ -328,6 +328,10 @@ const LINKS = {
  "f11b_canva": "https://canva.link/wcm5qbmqcmai8tq",
  "f11c_canva": "https://canva.link/j0h8n2mekmjzfiz",
     "inv_canva": "https://canva.link/4721mk5ddz1rhko",
+ "guia_cat_a_ver": "#p37", "guia_cat_a_pdf": "pdf/Guia_de_estudio_Infantil_A.pdf",
+ "guia_cat_b_ver": "#p44", "guia_cat_b_pdf": "pdf/Guia_de_estudio_Infantil_B.pdf",
+ "guia_cat_c_ver": "#p51", "guia_cat_c_pdf": "pdf/Guia_de_estudio_Infantil_C.pdf",
+ "guia_cat_h_ver": "#p59", "guia_cat_h_pdf": "pdf/Guia_de_estudio_Maestros_guias.pdf",
  "logo": "descargas/Logotipo_Olimpiadas_Biblicas_2027.png",
  "cat_a": "descargas/Personaje_Infantil_A.png",
  "cat_b": "descargas/Personaje_Infantil_B.png",
@@ -345,21 +349,14 @@ const LINKS = {
  "ic_atesorar": "descargas/Ilustracion_atesorar.png",
  "ic_iglesia": "descargas/Ilustracion_iglesia.png",
  "ic_regalo": "descargas/Ilustracion_regalo.png",
- "presentacion": "",
- "guia_cat_a_ver": "",
- "guia_cat_a_pdf": "",
- "guia_cat_b_ver": "",
- "guia_cat_b_pdf": "",
- "guia_cat_c_ver": "",
- "guia_cat_c_pdf": "",
- "guia_cat_h_ver": "",
- "guia_cat_h_pdf": ""
+ "presentacion": ""
 };
 
 const $=s=>document.querySelector(s);
 const toast=$('#toast');let tt;
 function say(t,el){toast.textContent=t;const r=el?el.getBoundingClientRect():{top:20};toast.style.top=Math.max(8,r.top+scrollY-58)+'px';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)}
 function go(k,name,el){const v=LINKS[k];if(!v){say('Disponible próximamente: «'+name+'».',el);return}
+ if(/^#p\d+$/.test(v)){const n=+v.slice(2);document.getElementById('manual').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{if(pf){near(n);pf.turnToPage(n);upd(n)}},500);return}
  const a=document.createElement('a');a.href=v;
  if(/^https?:/.test(v)){a.target='_blank';a.rel='noopener'}else{a.download=v.split('/').pop();say('Descargando «'+name+'»…',el)}
  document.body.appendChild(a);a.click();a.remove()}
