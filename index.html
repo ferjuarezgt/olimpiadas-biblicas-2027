@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olimpiadas Bíblicas 2027 · Enciende tu fe</title>
+<meta name="claude:search" content="Sitio web interactivo de las Olimpiadas Bíblicas 2027 «Enciende tu fe» de ECMI Guatemala. Presenta las categorías, los cinco niveles con sus libros del Pentateuco, el lanzamiento, un visor de lectura del manual, las guías de estudio y una sección de recursos descargables con formatos, diplomas, gafetes, personajes e íconos. Diseño cálido en vino, naranja y amarillo con personajes ilustrados, al estilo de una página de evento.">
+<style>
+@font-face{font-family:"Bebas Neue";src:url(fonts/BebasNeue_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:400;src:url(fonts/Montserrat_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;src:url(fonts/Montserrat_500Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:600;src:url(fonts/Montserrat_600SemiBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:700;src:url(fonts/Montserrat_700Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/Montserrat_800ExtraBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;font-style:italic;src:url(fonts/Montserrat_500Medium_Italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:600;font-style:italic;src:url(fonts/Montserrat_600SemiBold_Italic.woff2) format("woff2");font-display:swap}
+/* VOICE: alegre, cálido y ministerial; habla a maestros, padres y niños de iglesias.
+   IDEA: un estadio de olimpiadas encendido: antorcha, aros que irradian, podio de niveles.
+   PICTURE: el logo como antorcha central con aros pulsantes, esferas y Missi y Lukas corriendo.
+   COLOUR and TYPE: vino #9F241D dominante, naranja/amarillo de apoyo, café profundo; Bebas Neue + Montserrat.
+   LAYOUT: héroe a pantalla completa, bandas de color a todo lo ancho, contenido hasta 1200px. */
+:root{color-scheme:light;--vino:#9F241D;--rojo:#D94A24;--nar:#F48B35;--ama:#FFC857;--cafe:#451A16;--crema:#FFFAF2;
+--bg:#FFFAF2;--bg2:#FFF1DC;--card:#fff;--ink:#3B1613;--mut:#7d5149;--line:#F2D7BB}
+
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:12px}
+html{background:#451A16;overflow-x:hidden;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:hidden;max-width:100%;position:relative}section,header,footer{max-width:100%;overflow-x:hidden}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}img{max-width:100%;display:block}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:24px 6px 24px 6px;border:0;font:700 15px Montserrat,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ama);outline-offset:3px}
+.b1{background:var(--ama);color:var(--cafe);box-shadow:0 5px 0 #c9871f}.b2{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 2px rgba(255,250,242,.6)}
+.b3{background:var(--vino);color:#fff;box-shadow:0 4px 0 var(--cafe)}.b4{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+
+<style>
+.hero{position:relative;min-height:760px;display:grid;place-items:center;text-align:center;color:var(--crema);overflow:hidden;background:linear-gradient(160deg,#D94A24 0%,#9F241D 55%,#6e1a14 100%);padding:40px 16px 150px}
+.hero svg.rg{position:absolute;left:50%;top:44%;width:1500px;height:1500px;transform:translate(-50%,-50%);pointer-events:none}
+.rg circle{fill:none;stroke:#F48B35;stroke-width:7;opacity:.3;transform-origin:750px 750px;animation:pul 4s ease-in-out infinite}
+@keyframes pul{50%{opacity:.08;transform:scale(1.04)}}
+.sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE1A0,#F7A13E 55%,#D9661C);box-shadow:inset -10px -14px 24px rgba(110,26,20,.35);animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-22px)}}
+.hero .in{position:relative;z-index:2;max-width:780px}
+.hero .ey{font-weight:800;letter-spacing:.32em;font-size:13px;color:var(--ama);text-transform:uppercase}
+.hero .lg{width:min(440px,78vw);margin:22px auto 0;filter:drop-shadow(0 18px 30px rgba(60,10,5,.5));animation:fl 6s ease-in-out infinite}
+.hero h1{font-size:clamp(30px,4.4vw,44px);color:var(--ama);margin-top:4px}
+.hero p.v{font-style:italic;font-weight:500;max-width:520px;margin:8px auto 22px;opacity:.95}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .k{position:absolute;bottom:58px;z-index:3;height:clamp(170px,26vw,300px)}
+.hero .k.l{left:max(2vw,4px);animation:run 1.6s ease-in-out infinite}.hero .k.r{right:max(2vw,4px);animation:run 1.6s ease-in-out infinite .8s}
+@keyframes run{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.hero .wv{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;z-index:2}
+@media(max-width:700px){.hero .k{height:130px;bottom:48px}.hero{padding-bottom:180px}.sph{opacity:.5;transform:scale(.55)}.sph:nth-of-type(2),.sph:nth-of-type(4){display:none}}
+</style>
+<header class="hero" id="inicio">
+ <svg class="rg" viewBox="0 0 1500 1500" aria-hidden="true" id="rings"></svg>
+ <span class="sph" style="width:150px;height:150px;right:6%;top:10%"></span><span class="sph" style="width:70px;height:70px;left:9%;top:26%;animation-delay:-2s"></span>
+ <span class="sph" style="width:46px;height:46px;right:20%;top:58%;animation-delay:-4s"></span><span class="sph" style="width:90px;height:90px;left:20%;bottom:24%;animation-delay:-1s"></span>
+ <div class="in">
+  <div class="ey">ECMI Guatemala presenta</div>
+  <img class="lg" src="img/ch/logo_olimpiadas.webp" alt="Logotipo Olimpiadas Bíblicas 2027, Enciende tu fe">
+  <p class="v">“Así que la fe es por el oír, y el oír, por la palabra de Dios”. Romanos 10:17 (RVR1960)</p>
+  <div class="cta"><a class="btn b1" href="#guias">Comienza a prepararte</a><a class="btn b2" href="#recursos">Recursos descargables</a></div>
+ </div>
+ <img class="k l" src="img/ch/lukas_corre.webp" alt=""><img class="k r" src="img/ch/missi_corre.webp" alt="">
+ <svg class="wv" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,40 V110 H0Z" fill="#FFC857"/><path d="M0,60 C240,105 480,20 720,60 C960,100 1200,30 1440,60 V110 H0Z" fill="#F48B35"/><path d="M0,80 C240,118 480,42 720,80 C960,118 1200,52 1440,80 V110 H0Z" style="fill:var(--bg)"/></svg>
+</header>
+
+<style>
+.quick{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-top:-10px}
+.qc{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:28px 8px 28px 8px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s;position:relative}
+.qc:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--nar),0 14px 28px rgba(159,36,29,.15)}
+.qc img{width:64px;height:64px;object-fit:contain}.qc b{font:400 24px/1 "Bebas Neue";letter-spacing:.03em;color:var(--vino)}.qc span{font-size:14px;color:var(--mut)}
+.qc.ev{background:var(--cafe);color:var(--crema);box-shadow:none;flex-direction:row;align-items:center;gap:16px}
+.qc.ev .dt{flex:none;width:86px;text-align:center;background:var(--ama);color:var(--cafe);border-radius:22px 6px 22px 6px;padding:8px 0}
+.dt i{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.12em}.dt strong{display:block;font:400 42px/1 "Bebas Neue"}
+.qc.ev b{color:var(--ama)}.qc.ev span{color:#f3d9c9}
+@media(max-width:900px){.quick{grid-template-columns:1fr 1fr 1fr}.qc.ev{grid-column:1/-1}}
+@media(max-width:600px){.quick{grid-template-columns:1fr}.qc{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}.qc img{width:52px;height:52px;flex:none}.qc:not(.ev) span{display:none}}
+</style>
+<section class="band" style="padding-top:20px;padding-bottom:10px">
+ <div class="wrap quick">
+  <a class="qc ev rv" href="#lanzamiento"><div class="dt"><i>ENERO</i><strong>09</strong><i>2027</i></div><div><b>Lanzamiento oficial</b><br><span>Conoce la temática, la dinámica y los recursos de esta edición.</span></div></a>
+  <a class="qc rv" href="#manual"><img src="img/ic/anexos.webp" alt=""><b>Manual oficial</b><span>Léelo en línea, página por página.</span></a>
+  <a class="qc rv" href="#guias"><img src="img/ic/biblia.webp" alt=""><b>Guías de estudio</b><span>Una guía para cada categoría.</span></a>
+  <a class="qc rv" href="#recursos"><img src="img/ic/regalo.webp" alt=""><b>Descargables</b><span>Formatos, diplomas, gafetes y más.</span></a>
+ </div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.ct{border-radius:30px 8px 30px 8px;overflow:hidden;color:var(--crema);position:relative;padding:18px 18px 0;min-height:330px;display:flex;flex-direction:column}
+.ct h3{font-size:34px}.ct p{margin:0;font-weight:700;font-size:15px;opacity:.95}
+.ct img{margin:auto auto 0;height:220px;object-fit:contain;transition:transform .35s}.ct:hover img{transform:translateY(-8px) scale(1.04)}
+.ct::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:14px solid rgba(255,250,242,.12);right:-80px;bottom:-60px}
+.rule{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--mut);font-size:15px}.rule span::before{content:"●";color:var(--nar);margin-right:8px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.ct img{height:170px}.ct{min-height:270px}}
+</style>
+<section class="band" id="categorias">
+ <div class="wrap">
+  <h2 class="rv">¿Quiénes pueden participar?</h2>
+  <p class="lead rv">Niños de 4 a 12 años y sus maestros guías, en cuatro categorías que compiten por separado con preguntas y actividades adecuadas para cada grupo.</p>
+  <div class="cats" id="cats"></div>
+  <div class="rule rv"><span>Desde los 6 años y 6 meses se pasa a Infantil B.</span><span>Desde los 9 años y 6 meses se pasa a Infantil C.</span><span>La edad se comprueba con el certificado de nacimiento.</span></div>
+ </div>
+</section>
+
+<style>
+.niv{background:var(--bg2)}
+.pod{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:340px;margin-top:30px}
+.st{border:0;cursor:pointer;color:var(--crema);border-radius:22px 6px 0 0;padding:14px 8px;text-align:center;font-family:Montserrat;display:flex;flex-direction:column;justify-content:flex-start;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1),filter .2s,transform .2s}
+.st strong{font:400 52px/1 "Bebas Neue"}.st b{font:400 22px/1 "Bebas Neue";letter-spacing:.04em}.st small{font-size:12.5px;font-weight:600;opacity:.9}
+.st:hover{filter:brightness(1.08)}.st b{overflow-wrap:anywhere}.st.on{transform:translateY(-8px);box-shadow:0 0 0 4px var(--ama)}
+.bk{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.bk span{padding:10px 18px;border-radius:22px 6px 22px 6px;font-weight:700;background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--line);transition:all .35s}
+.bk span.on{background:var(--vino);color:#fff;box-shadow:0 4px 0 var(--cafe)}.bk span.nw{background:var(--ama);color:var(--cafe);box-shadow:0 4px 0 #c9871f}
+.bkt{font-weight:700;color:var(--ink);margin-top:26px}
+.fin{margin-top:40px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--ama);color:var(--cafe);border-radius:40px 10px 40px 10px;padding:22px 30px}
+.fin img{height:96px}.fin h3{font-size:40px}.fin p{margin:2px 0 0;font-weight:600}
+.fin .n{display:flex;gap:22px;text-align:center}.fin .n strong{display:block;font:400 48px/1 "Bebas Neue";color:var(--vino)}.fin .n span{font-size:13px;font-weight:700}
+@media(max-width:760px){.pod{height:300px;gap:5px}.st{padding:10px 2px}.st strong{font-size:36px}.st b{font-size:13px;letter-spacing:0}.st small{display:none}.fin{grid-template-columns:1fr;text-align:center}.fin img{margin:auto}.fin .n{justify-content:center}}
+</style>
+<section class="band niv" id="niveles">
+ <div class="wrap">
+  <h2 class="rv">Cinco niveles, un camino</h2>
+  <p class="lead rv">Las Olimpiadas se realizan desde la iglesia local hasta la final nacional. En cada nivel se agrega un libro del Pentateuco al contenido de los niveles anteriores. Toca un nivel para ver qué libros se estudian.</p>
+  <div class="pod" id="pod"></div>
+  <p class="bkt" id="bkt"></p>
+  <div class="bk" id="bk"></div>
+  <p class="lead" style="font-size:15px">De cada uno de los primeros cuatro niveles clasifican cuatro representantes: un niño de 4 a 6 años, uno de 7 a 9, uno de 10 a 12 y un maestro guía.</p>
+  <div class="fin rv"><img src="img/ic/competencia.webp" alt=""><div><h3>Final nacional</h3><p>14 de agosto de 2027 · Pentateuco completo</p></div><div class="n"><div><strong>12</strong><span>territorios</span></div><div><strong>48</strong><span>representantes</span></div></div></div>
+ </div>
+</section>
+
+<style>
+.lz{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;margin-top:30px}
+.lzc{background:var(--cafe);color:var(--crema);border-radius:36px 10px 36px 10px;padding:30px;position:relative;overflow:hidden}
+.lzc img.f{width:70px}.lzc .d{font:400 54px/1 "Bebas Neue";color:var(--ama);margin:14px 0 4px}.lzc p{margin:0 0 6px;color:#f3d9c9}
+.lzc::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:18px solid rgba(255,200,87,.12)}
+.vid{aspect-ratio:16/9;border-radius:30px 8px 30px 8px;background:linear-gradient(135deg,#2a0f0c,#5a1712);display:grid;place-items:center;text-align:center;color:var(--crema);position:relative;overflow:hidden}
+.vid .pl{width:84px;height:84px;border-radius:50%;background:var(--ama);display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 0 0 14px rgba(255,200,87,.15);animation:pul2 2.4s infinite}
+@keyframes pul2{50%{box-shadow:0 0 0 24px rgba(255,200,87,.05)}}
+.fl{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:20px 6px 20px 6px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.fl img{width:48px}.fl div{flex:1}.fl small{color:var(--mut);display:block}
+@media(max-width:860px){.lz{grid-template-columns:1fr}}
+</style>
+<section class="band" id="lanzamiento">
+ <div class="wrap">
+  <h2 class="rv">Lanzamiento oficial</h2>
+  <div class="lz">
+   <div class="lzc rv"><img class="f" src="img/ic/flama.webp" alt=""><div class="d">09 de enero de 2027</div><p><b style="color:#fff">Olimpiadas Bíblicas ECMI 2027</b></p><p>Presentación oficial de las Olimpiadas Bíblicas: la temática, la dinámica y los recursos de esta edición.</p></div>
+   <div class="rv"><div class="vid"><div><div class="pl"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#451A16"/></svg></div><b style="font:400 28px 'Bebas Neue';letter-spacing:.04em">Grabación del lanzamiento</b><br><small style="opacity:.8">Disponible próximamente</small></div></div>
+    <div class="fl"><img src="img/ic/tecnologia.webp" alt=""><div><b>Presentación utilizada en el lanzamiento</b><small>Material de consulta · PDF</small></div><button class="btn b3 dl" data-k="presentacion">Descargar</button></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.man{background:var(--cafe);color:var(--crema)}.man .lead{color:#f3d9c9}
+.vw{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:30px}
+.pg{position:relative;aspect-ratio:8.5/11;max-height:900px;margin:auto;width:100%;max-width:620px;perspective:1600px}
+.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none;background:#fff;transition:transform .45s ease,opacity .45s}
+.pg img.out{transform:rotateY(-70deg);opacity:0;transform-origin:left center}
+.nb{width:56px;height:56px;border-radius:50%;border:0;background:var(--ama);color:var(--cafe);cursor:pointer;display:grid;place-items:center}.nb:disabled{opacity:.35;cursor:default}
+.ctl{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.ctl input{width:min(420px,70vw);accent-color:var(--ama)}.ctl b{font:400 24px "Bebas Neue";letter-spacing:.05em;min-width:110px;text-align:center}
+.tb{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;margin-top:8px}
+.tb button{flex:none;width:62px;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;opacity:.55;scroll-snap-align:center;background:#fff;outline:2px solid transparent}
+.tb button.on{opacity:1;outline-color:var(--ama)}.tb img{width:62px;aspect-ratio:8.5/11;object-fit:cover}
+.ro{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--ama);margin-top:10px}
+@media(max-width:600px){.vw{grid-template-columns:1fr}.vw .nb{display:none}}
+</style>
+<section class="band man" id="manual">
+ <div class="wrap">
+  <h2 class="rv">Manual oficial</h2>
+  <p class="lead rv">Consulta el manual completo en línea. Pasa las páginas con los botones, con las flechas del teclado o deslizando en tu celular.</p>
+  <div class="ro">● Versión de lectura en línea</div>
+  <div class="vw">
+   <button class="nb" id="pv" aria-label="Página anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <div class="pg" id="pg"><img id="pi" alt="Página del manual" draggable="false"></div>
+   <button class="nb" id="nx" aria-label="Página siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="ctl"><input type="range" id="sl" min="1" value="1" aria-label="Ir a página"><b id="pn"></b></div>
+  <div class="tb" id="tb"></div>
+ </div>
+</section>
+
+<style>
+.gd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.gc{background:var(--card);border-radius:30px 8px 30px 8px;box-shadow:inset 0 0 0 1.5px var(--line);padding:20px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.gc::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--c)}
+.gc img{height:120px;object-fit:contain;margin:4px auto 0}.gc h3{font-size:32px;color:var(--c)}.gc .a{font-weight:700;color:var(--mut);margin-top:-4px}
+.gc ul{list-style:none;padding:12px 0;margin:6px 0;border-top:1.5px dashed var(--line);display:grid;gap:4px;font-size:15px}
+.gc ul b{font:400 24px/1 "Bebas Neue";color:var(--c);margin-right:6px}
+.gc .btn{justify-content:center;width:100%}.gc .b3{background:var(--c)}
+.rvr{margin-top:22px;text-align:center;font-weight:600;color:var(--mut)}
+@media(max-width:900px){.gd{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.gd{grid-template-columns:1fr}}
+</style>
+<section class="band" id="guias">
+ <div class="wrap">
+  <h2 class="rv">Guías de estudio bíblico</h2>
+  <p class="lead rv">Selecciona tu categoría y comienza a prepararte para las Olimpiadas Bíblicas 2027. Estudia directamente desde el sitio o descarga el PDF para imprimir la guía completa.</p>
+  <div class="gd" id="gd"></div>
+  <p class="rvr">Versión bíblica oficial: Reina-Valera 1960 (RVR1960).</p>
+ </div>
+</section>
+
+<style>
+.rec{background:var(--bg2)}
+.flt{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:24px;position:relative;z-index:5;background:var(--bg2)}
+.flt button{flex:none;min-height:44px;border:0;padding:8px 16px;border-radius:22px;font:700 14px Montserrat;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.flt button.on{background:var(--vino);color:#fff;box-shadow:none}
+.grp{margin-top:34px}.gh{display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:26px 6px 26px 6px;background:var(--g);color:#fff}
+.gh img{width:52px;height:52px;object-fit:contain;margin:-10px 0}.gh h3{font-size:28px}.gh span{margin-left:auto;font-weight:700;font-size:13px;opacity:.9}
+.ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.it{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px 6px 22px 6px;padding:12px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.th{flex:none;width:92px;height:92px;border:0;padding:6px;border-radius:14px;background:var(--bg2);cursor:zoom-in;display:grid;place-items:center}
+.th img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 3px 8px rgba(69,26,22,.2);transition:transform .25s}.th:hover img{transform:scale(1.07)}
+.it b{display:block;font-size:15px;line-height:1.3}.it small{color:var(--mut);font-size:13px}
+.bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bt .btn{min-height:36px;padding:6px 12px;font-size:13px;border-radius:16px 4px 16px 4px}
+.mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:14px;margin-top:14px}
+.mi{background:var(--card);border-radius:24px 6px 24px 6px;box-shadow:inset 0 0 0 1.5px var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.mi.w{grid-column:span 2}.mi .im{flex:1;min-height:150px;display:grid;place-items:center;border-radius:16px;background:var(--bg2);cursor:zoom-in;border:0;padding:10px}
+.mi .im img{max-height:170px;object-fit:contain;transition:transform .3s}.mi:hover .im img{transform:scale(1.06) rotate(-1deg)}
+.mi b{font-size:14.5px;line-height:1.25}.mi small{color:var(--mut);font-size:12.5px;margin-top:-6px}.mi .btn{justify-content:center}
+.icg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:14px}
+.icg button{border:0;background:var(--card);border-radius:18px 4px 18px 4px;box-shadow:inset 0 0 0 1.5px var(--line);padding:10px 6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11.5px Montserrat;color:var(--ink);position:relative}
+.icg img{width:62px;height:62px;object-fit:contain;transition:transform .25s}.icg button:hover img{transform:translateY(-4px) scale(1.08)}
+.icg button::after{content:"↓";position:absolute;top:6px;right:8px;font-weight:800;color:var(--nar);opacity:0;transition:opacity .2s}.icg button:hover::after{opacity:1}
+.vl{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}.sub h4{margin:0;font:400 24px "Bebas Neue";letter-spacing:.04em;color:var(--vino)}
+@media(max-width:900px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}.mo{grid-template-columns:repeat(3,minmax(0,1fr))}.icg{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:600px){.ls{grid-template-columns:1fr}.mo{grid-template-columns:repeat(2,minmax(0,1fr))}.icg{grid-template-columns:repeat(3,minmax(0,1fr))}.gh span{display:none}.gh h3{font-size:24px}.it{flex-wrap:wrap}.bt .btn{flex:1 1 auto;justify-content:center}}
+</style>
+<section class="band rec" id="recursos">
+ <div class="wrap">
+  <h2 class="rv">Recursos descargables</h2>
+  <p class="lead rv">Descarga los formatos y materiales que necesitas para organizar y desarrollar las Olimpiadas Bíblicas en los cinco niveles. Los formatos vienen en PDF llenable, para completar en la computadora o el celular, y los reconocimientos, gafetes e invitación también se pueden editar en Canva.</p>
+  <div class="flt" id="flt"></div>
+  <div id="grps"></div>
+ </div>
+</section>
+
+<style>
+.ft{background:var(--cafe);color:#f3d9c9;padding:44px max(5vw,16px) 30px;font-size:14px}
+.ft .wrap{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.ft .lo{display:flex;gap:18px;align-items:center}.ft .lo img{height:64px}.ft .lo img.o{height:96px}
+.ft p{margin:0 0 8px;max-width:72ch}.ft b{color:var(--ama)}
+@media(max-width:760px){.ft .wrap{grid-template-columns:1fr}}
+.toast{position:absolute;left:50%;transform:translate(-50%,0);opacity:0;background:var(--cafe);color:var(--crema);padding:12px 20px;border-radius:20px 6px 20px 6px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:90;font-weight:600;font-size:14px;transition:transform .35s;max-width:92vw;border-left:6px solid var(--ama)}
+.toast{visibility:hidden;transition:opacity .3s}.toast.on{opacity:1;visibility:visible}
+.lb{position:absolute;left:0;top:0;width:100%;background:rgba(27,11,9,.9);z-index:80;display:none}.lb.on{display:block}.lb .bx{position:absolute;left:50%;transform:translateX(-50%);width:min(94%,1000px);text-align:center}
+.lb img{max-height:none;max-width:min(92vw,900px);border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:-56px;right:0;width:48px;height:48px;border-radius:50%;border:0;background:var(--ama);font-size:22px;font-weight:800;cursor:pointer;color:var(--cafe)}
+.lb p{color:var(--crema);font-weight:700;margin:12px 0 0}.lb img{margin:0 auto;width:auto;max-width:100%}.lb a.op{display:inline-flex;margin-top:12px}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="lo"><img src="img/ecmi_crema.webp" alt="ECMI Guatemala"><img class="o" src="img/ch/logo_olimpiadas.webp" alt="Olimpiadas Bíblicas 2027"><img src="img/idec_crema.webp" alt="Iglesia de Dios"></div>
+  <div><p><b>ECMI Guatemala</b> · Educación Cristiana y Ministerio Infantil</p>
+  <p>Los recursos habilitados para descarga son gratuitos y podrán imprimirse y reproducirse exclusivamente con fines educativos, organizativos y ministeriales, en el marco de las Olimpiadas Bíblicas. Queda prohibida su venta, comercialización o utilización con fines de lucro.</p></div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista previa"><div class="bx" id="lbb"><button id="lbx" aria-label="Cerrar">×</button><img id="lbi" alt=""><p id="lbt"></p></div></div>
+
+<script>
+{
+/* ======== ENLACES DE DESCARGA ========
+   Pegue aquí el enlace de cada archivo (por ejemplo, el enlace de OneDrive con «download=1» al final).
+   Los botones sin enlace muestran el aviso «Enlace pendiente». */
+const LINKS = {
+ "f01_pdf": "pdf/01_Formato_de_inscripcion_llenable.pdf",
+ "f02_pdf": "pdf/02_Carta_de_autorizacion_llenable.pdf",
+ "f03_pdf": "pdf/03_Registro_de_participantes_y_asistencia_llenable.pdf",
+ "f04_pdf": "pdf/04_Lista_de_verificacion_llenable.pdf",
+ "f06_pdf": "pdf/06_Formato_de_preguntas_y_respuestas_clave_llenable.pdf",
+ "f07_pdf": "pdf/07_Registro_de_puntuaciones_y_clasificacion_llenable.pdf",
+ "f08_pdf": "pdf/08_Acta_oficial_de_resultados_llenable.pdf",
+ "f09_pdf": "pdf/09_Acreditacion_oficial_llenable.pdf",
+ "f10_pdf": "pdf/10_Diploma_de_participacion_llenable.pdf",
+ "f11a_pdf": "pdf/11_Diploma_de_premiacion_1_Primer_lugar_llenable.pdf",
+ "f11b_pdf": "pdf/11_Diploma_de_premiacion_2_Segundo_lugar_llenable.pdf",
+ "f11c_pdf": "pdf/11_Diploma_de_premiacion_3_Tercer_lugar_llenable.pdf",
+ "inv_pdf": "pdf/13_Invitacion_editable_llenable.pdf",
+ "f05_pdf": "pdf/05_Reglamento_de_la_competencia.pdf",
+ "gv_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
+ "gh_pdf": "pdf/12_Gafetes_horizontales_llenable.pdf",
+ "g1_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
+ "g2_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
+ "g3_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
+ "f09_canva": "",
+ "f10_canva": "",
+ "f11a_canva": "",
+ "f11b_canva": "",
+ "f11c_canva": "",
+ "g1_canva": "",
+ "g2_canva": "",
+ "g3_canva": "",
+ "inv_canva": "",
+ "logo": "descargas/Logotipo_Olimpiadas_Biblicas_2027.png",
+ "cat_a": "descargas/Personaje_Infantil_A.png",
+ "cat_b": "descargas/Personaje_Infantil_B.png",
+ "cat_c": "descargas/Personaje_Infantil_C.png",
+ "missi": "descargas/Missi.png",
+ "lukas": "descargas/Lukas.png",
+ "ilustraciones_zip": "descargas/Ilustraciones_generales.zip",
+ "ic_biblia": "descargas/Ilustracion_biblia.png",
+ "ic_flama": "descargas/Ilustracion_flama.png",
+ "ic_competencia": "descargas/Ilustracion_competencia.png",
+ "ic_participar": "descargas/Ilustracion_participar.png",
+ "ic_certificado": "descargas/Ilustracion_certificado.png",
+ "ic_cerebro": "descargas/Ilustracion_cerebro.png",
+ "ic_pregunta": "descargas/Ilustracion_pregunta.png",
+ "ic_atesorar": "descargas/Ilustracion_atesorar.png",
+ "ic_iglesia": "descargas/Ilustracion_iglesia.png",
+ "ic_regalo": "descargas/Ilustracion_regalo.png",
+ "presentacion": "",
+ "guia_cat_a_ver": "",
+ "guia_cat_a_pdf": "",
+ "guia_cat_b_ver": "",
+ "guia_cat_b_pdf": "",
+ "guia_cat_c_ver": "",
+ "guia_cat_c_pdf": "",
+ "guia_cat_h_ver": "",
+ "guia_cat_h_pdf": ""
+};
+
+const $=s=>document.querySelector(s);
+const toast=$('#toast');let tt;
+function say(t,el){toast.textContent=t;const r=el?el.getBoundingClientRect():{top:20};toast.style.top=Math.max(8,r.top+scrollY-58)+'px';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)}
+function go(k,name,el){const v=LINKS[k];if(v){const a=document.createElement('a');a.href=v;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else say('Disponible próximamente: «'+name+'».',el)}
+
+/* anillos del héroe */
+$('#rings').innerHTML=Array.from({length:12},(_,i)=>`<circle cx="750" cy="750" r="${90+i*55}" style="animation-delay:${-i*.33}s"/>`).join('');
+
+/* categorías */
+const CATS=[['Infantil A','4 a 6 años','cat_a','#9F241D'],['Infantil B','7 a 9 años','cat_b','#D94A24'],['Infantil C','10 a 12 años','cat_c','#F48B35'],['Maestros guías','Adultos','cat_m','#451A16']];
+$('#cats').innerHTML=CATS.map(c=>`<div class="ct rv" style="background:${c[3]}"><h3>${c[0]}</h3><p>${c[1]}</p><img src="img/ch/${c[2]}.webp" alt="Personaje de la categoría ${c[0]}" loading="lazy"></div>`).join('');
+
+/* niveles */
+const BOOKS=['Génesis','Éxodo','Levítico','Números','Deuteronomio'];
+const NIV=[['Local','#451A16'],['Distrital','#9F241D'],['Regional','#C4371F'],['Territorial','#D94A24'],['Nacional','#F48B35']];
+const pod=$('#pod');
+pod.innerHTML=NIV.map((n,i)=>`<button class="st" data-i="${i}" style="background:${n[1]}" aria-label="Nivel ${i+1}, ${n[0]}"><strong>${i+1}</strong><b>${n[0]}</b><small>${i==4?'Pentateuco completo':'+ '+BOOKS[i]}</small></button>`).join('');
+function lvl(i){pod.querySelectorAll('.st').forEach((b,j)=>b.classList.toggle('on',j==i));
+ $('#bkt').textContent=`Nivel ${i+1} · ${NIV[i][0]}: se estudia${i?'n':''} ${i==4?'los cinco libros del Pentateuco':i==0?'el libro de Génesis':i+1+' libros'}`;
+ $('#bk').innerHTML=BOOKS.map((b,j)=>`<span class="${j<i?'on':j==i?'nw':''}">${b}</span>`).join('')}
+pod.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)lvl(+b.dataset.i)});lvl(0);
+const grow=()=>pod.querySelectorAll('.st').forEach((b,i)=>b.style.height=(38+i*15.5)+'%');
+
+/* manual */
+const N=82,pi=$('#pi'),sl=$('#sl'),tb=$('#tb');let cur=1;sl.max=N;
+const src=n=>`img/man/p${String(n).padStart(2,'0')}.webp`;
+tb.innerHTML=Array.from({length:N},(_,i)=>`<button data-p="${i+1}" aria-label="Página ${i+1}"><img loading="lazy" src="img/man/t/p${String(i+1).padStart(2,'0')}.webp" alt="" draggable="false"></button>`).join('');
+function page(n,anim){n=Math.max(1,Math.min(N,n));if(n==cur&&pi.src)return;const fwd=n>cur;cur=n;
+ const set=()=>{pi.src=src(n);pi.classList.remove('out')};
+ if(anim){pi.classList.add('out');setTimeout(set,220)}else set();
+ sl.value=n;$('#pn').textContent=`Página ${n} de ${N}`;$('#pv').disabled=n==1;$('#nx').disabled=n==N;
+ tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.p==n));
+ const t=tb.querySelector(`[data-p="${n}"]`);if(t&&anim)tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+31,behavior:'smooth'});
+ if(n<N){const im=new Image();im.src=src(n+1)}}
+pi.src=src(1);page(1);
+$('#pv').onclick=()=>page(cur-1,1);$('#nx').onclick=()=>page(cur+1,1);sl.oninput=()=>page(+sl.value,1);
+tb.onclick=e=>{const b=e.target.closest('button');if(b)page(+b.dataset.p,1)};
+pi.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(document.activeElement&&/INPUT/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')page(cur+1,1);if(e.key=='ArrowLeft')page(cur-1,1)});
+let x0=null;$('#pg').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+$('#pg').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)page(cur+(dx<0?1:-1),1);x0=null});
+
+/* guías */
+const GD=[['Infantil A','4 a 6 años','cat_a','#9F241D',10,15,50],['Infantil B','7 a 9 años','cat_b','#D94A24',15,20,50],['Infantil C','10 a 12 años','cat_c','#C9671F',20,25,50],['Maestros guías','Adultos','cat_h','#451A16',35,40,75]];
+$('#gd').innerHTML=GD.map(g=>`<div class="gc rv" style="--c:${g[3]}"><img src="img/ch/${g[2]}.webp" alt="" loading="lazy"><h3>${g[0]}</h3><div class="a">${g[1]}</div>
+<ul><li><b>${g[4]}</b>textos a memorizar</li><li><b>${g[5]}</b>temas de estudio</li><li><b>${g[6]}</b>preguntas</li></ul>
+<button class="btn b3 dl" data-k="guia_${g[2]}_ver" data-n="Guía ${g[0]}">Consultar guía</button><button class="btn b4 dl" data-k="guia_${g[2]}_pdf" data-n="Guía ${g[0]} (PDF)">Descargar PDF</button></div>`).join('');
+
+/* recursos */
+const PR=(id,n,img,d,both=0)=>({id,n,img:'img/rec/'+img+'.webp',d,both});
+const GR=[
+ {k:'org',t:'Organización e inscripción',ic:'inscripcion',c:'#9F241D',items:[PR('f01','Formato de inscripción','01_Formato_de_inscripcion','PDF carta vertical'),PR('f02','Carta de autorización para padres o encargados','02_Carta_de_autorizacion','PDF carta vertical'),PR('f03','Registro de participantes y asistencia','03_Registro_de_participantes_y_asistencia','PDF carta horizontal'),PR('f04','Lista de verificación para la organización','04_Lista_de_verificacion','PDF carta vertical')]},
+ {k:'eva',t:'Evaluación y desarrollo de la competencia',ic:'balanza',c:'#D94A24',items:[PR('f05','Reglamento de la competencia','05_Reglamento_de_la_competencia','PDF para leer e imprimir',-1),PR('f06','Formato de preguntas y respuestas clave','06_Formato_de_preguntas_y_respuestas_clave','PDF, hoja principal y de continuación'),PR('f07','Registro de puntuaciones y clasificación','07_Registro_de_puntuaciones_y_clasificacion','PDF horizontal, suma los totales'),PR('f08','Acta oficial de resultados','08_Acta_oficial_de_resultados','PDF carta vertical'),PR('f09','Acreditación oficial','09_Acreditacion_oficial','PDF carta horizontal',1)]},
+ {k:'rec',t:'Reconocimientos e identificación',ic:'certificado',c:'#C9671F',items:[PR('f10','Diploma de participación','10_Diploma_de_participacion','Carta horizontal',1),PR('f11a','Diploma de premiación · Primer lugar','11_Diploma_de_premiacion_1_Primer_lugar','Dorado',1),PR('f11b','Diploma de premiación · Segundo lugar','11_Diploma_de_premiacion_2_Segundo_lugar','Plateado',1),PR('f11c','Diploma de premiación · Tercer lugar','11_Diploma_de_premiacion_3_Tercer_lugar','Bronce',1),
+  PR('g1','Gafete de participante','gafete_participante_v','Vertical y horizontal',1),PR('g2','Gafete de organizador','gafete_organizador_v','Vertical y horizontal',1),PR('g3','Gafete de acompañante','gafete_acompanante_v','Vertical y horizontal',1),PR('inv','Invitación editable','13_Invitacion_editable','Para los cinco niveles',1)]},
+ {k:'pro',t:'Recursos promocionales y multimedia',ic:'megafono',c:'#451A16'},
+ {k:'vid',t:'Videos',ic:'camara',c:'#9F241D'}];
+const ICONS='biblia flama competencia participar certificado cerebro pregunta atesorar iglesia regalo'.split(' ');
+const nice=s=>(s.charAt(0).toUpperCase()+s.slice(1)).replace(/_/g,' ').replace('Acompanar','Acompañar').replace('Apreton','Apretón').replace('Categorias','Categorías').replace('Cerebro','Cerebro').replace('Logistica','Logística').replace('Maestro guia','Maestro guía').replace('Proteccion','Protección').replace('Tecnologia','Tecnología').replace('Telefono','Teléfono');
+const MO=[['logo','Logotipo oficial','img/ch/logo_olimpiadas.webp','PNG transparente'],['cat_a','Personaje Infantil A','img/ch/cat_a.webp','4 a 6 años · PNG'],['cat_b','Personaje Infantil B','img/ch/cat_b.webp','7 a 9 años · PNG'],['cat_c','Personaje Infantil C','img/ch/cat_c.webp','10 a 12 años · PNG'],
+ ['missi','Missi','img/ch/missi.webp','PNG transparente'],['lukas','Lukas','img/ch/lukas.webp','PNG transparente']];
+const VIDS=[['Llama encendida','#9F241D','#F48B35'],['Ondas en capas','#D94A24','#FFC857'],['Íconos flotantes','#451A16','#F48B35'],['Aros y partículas','#9F241D','#FFC857'],['Missi y Lukas corriendo','#D94A24','#451A16'],['Celebración','#451A16','#FFC857']];
+function item(p){if(p.id[0]=='g'&&p.id.length==2)return `<div class="it"><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt"><button class="btn b3 dl" data-k="gv_pdf" data-n="Gafetes verticales">PDF vertical</button><button class="btn b3 dl" data-k="gh_pdf" data-n="Gafetes horizontales">PDF horizontal</button><button class="btn b4 dl" data-k="${p.id}_canva" data-n="${p.n} (Canva)">Editable en Canva</button></div></div></div>`;return `<div class="it" data-g><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt">`+
+ (p.both<0?`<button class="btn b3 dl" data-k="${p.id}_pdf" data-n="${p.n}">PDF</button>`:`<button class="btn b3 dl" data-k="${p.id}_pdf" data-n="${p.n}">PDF llenable</button>`+(p.both?`<button class="btn b4 dl" data-k="${p.id}_canva" data-n="${p.n} (Canva)">Editable en Canva</button>`:''))+`</div></div></div>`}
+function promo(){return `<div class="mo">`+MO.map(m=>`<div class="mi${m[4]?' w':''}"><button class="im" data-z="${m[2]}" data-t="${m[1]}" aria-label="Ampliar ${m[1]}"><img src="${m[2]}" alt="" loading="lazy"></button><b>${m[1]}</b><small>${m[3]}</small><button class="btn b3 dl" data-k="${m[0]}" data-n="${m[1]}">Descargar</button></div>`).join('')+`</div>
+<div class="sub"><h4>Ilustraciones generales</h4><button class="btn b3 dl" data-k="ilustraciones_zip" data-n="Ilustraciones (ZIP)">Descargar todas (ZIP)</button></div>
+<div class="icg">`+ICONS.map(i=>`<button class="dl" data-k="ic_${i}" data-n="Ilustración ${nice(i)}"><img src="img/ic/${i}.webp" alt="" loading="lazy">${nice(i)}</button>`).join('')+`</div>`}
+function vids(){return `<p class="lead" style="font-size:15px;margin-top:14px">Videos de fondo en loop para proyectar durante las competencias. Aún no están disponibles: los publicaremos pronto.</p><div class="mo">`+VIDS.map((v,i)=>`<div class="mi"><div class="vl"><svg viewBox="0 0 160 90" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="${v[1]}"/>${Array.from({length:5},(_,j)=>`<circle cx="80" cy="45" r="${12+j*14}" fill="none" stroke="${v[2]}" stroke-opacity=".35" stroke-width="3"><animate attributeName="r" values="${12+j*14};${20+j*14};${12+j*14}" dur="${3+i*.3}s" repeatCount="indefinite"/></circle>`).join('')}<path d="M80 30c6 9 10 13 10 20a10 10 0 01-20 0c0-7 4-11 10-20z" fill="#FFC857"/></svg><span style="position:absolute;left:8px;top:8px;background:#FFC857;color:#451A16;font-size:11px;font-weight:800;padding:3px 10px;border-radius:12px 3px 12px 3px">Próximamente</span></div><b>Video ${i+1}</b><small>Aún no disponible</small></div>`).join('')+`</div>`}
+$('#flt').innerHTML=`<button class="on" data-f="all">Todos</button>`+GR.map(g=>`<button data-f="${g.k}">${g.t}</button>`).join('');
+$('#grps').innerHTML=GR.map(g=>`<div class="grp" data-k="${g.k}"><div class="gh" style="--g:${g.c}"><img src="img/ic/${g.ic}.webp" alt=""><h3>${g.t}</h3><span>${g.items?g.items.length+' recursos':g.k=='vid'?'Próximamente':'Galería'}</span></div>${g.items?`<div class="ls">${g.items.map(item).join('')}</div>`:g.k=='vid'?vids():promo()}</div>`).join('');
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#flt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));
+ document.querySelectorAll('.grp').forEach(g=>g.style.display=b.dataset.f=='all'||g.dataset.k==b.dataset.f?'':'none')};
+
+/* clics: descargas y vista ampliada */
+const lb=$('#lb');
+document.addEventListener('click',e=>{const d=e.target.closest('.dl');if(d){go(d.dataset.k,d.dataset.n||'Archivo',d);return}
+ const z=e.target.closest('[data-z]');if(z){$('#lbi').src=z.dataset.z;$('#lbt').textContent=z.dataset.t;const H=document.documentElement.scrollHeight;lb.style.height=H+'px';const r=z.getBoundingClientRect();$('#lbb').style.top=Math.max(70,Math.min(r.top+scrollY-120,H-900))+'px';lb.classList.add('on')}});
+const close=()=>lb.classList.remove('on');$('#lbx').onclick=close;lb.onclick=e=>{if(e.target==lb)close()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+
+/* menú */
+
+
+/* apariciones al bajar */
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);setTimeout(grow,2500);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const po=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){grow();po.disconnect()}},{threshold:.3});po.observe(pod);
+}
+</script>
+</body>
+</html>
