@@ -290,19 +290,18 @@ const LINKS = {
  "inv_pdf": "pdf/13_Invitacion_editable_llenable.pdf",
  "f05_pdf": "pdf/05_Reglamento_de_la_competencia.pdf",
  "gv_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
+ "gv_canva": "https://canva.link/ts9okmfwgd5f5bz",
+ "gh_canva": "https://canva.link/z5b1386b70ypl3t",
  "gh_pdf": "pdf/12_Gafetes_horizontales_llenable.pdf",
  "g1_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
  "g2_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
  "g3_pdf": "pdf/12_Gafetes_verticales_llenable.pdf",
- "f09_canva": "",
- "f10_canva": "",
- "f11a_canva": "",
- "f11b_canva": "",
- "f11c_canva": "",
- "g1_canva": "",
- "g2_canva": "",
- "g3_canva": "",
- "inv_canva": "",
+ "f09_canva": "https://canva.link/t0mwdewjs4b4at3",
+ "f10_canva": "https://canva.link/ai4g9gxt7pb1hv3",
+ "f11a_canva": "https://canva.link/rnish9vhk247c46",
+ "f11b_canva": "https://canva.link/nh4wskbd10o3gwk",
+ "f11c_canva": "https://canva.link/h1qgcx7452xc69t",
+    "inv_canva": "https://canva.link/4721mk5ddz1rhko",
  "logo": "descargas/Logotipo_Olimpiadas_Biblicas_2027.png",
  "cat_a": "descargas/Personaje_Infantil_A.png",
  "cat_b": "descargas/Personaje_Infantil_B.png",
@@ -393,7 +392,7 @@ const nice=s=>(s.charAt(0).toUpperCase()+s.slice(1)).replace(/_/g,' ').replace('
 const MO=[['logo','Logotipo oficial','img/ch/logo_olimpiadas.webp','PNG transparente'],['cat_a','Personaje Infantil A','img/ch/cat_a.webp','4 a 6 años · PNG'],['cat_b','Personaje Infantil B','img/ch/cat_b.webp','7 a 9 años · PNG'],['cat_c','Personaje Infantil C','img/ch/cat_c.webp','10 a 12 años · PNG'],
  ['missi','Missi','img/ch/missi.webp','PNG transparente'],['lukas','Lukas','img/ch/lukas.webp','PNG transparente']];
 const VIDS=[['Llama encendida','#9F241D','#F48B35'],['Ondas en capas','#D94A24','#FFC857'],['Íconos flotantes','#451A16','#F48B35'],['Aros y partículas','#9F241D','#FFC857'],['Missi y Lukas corriendo','#D94A24','#451A16'],['Celebración','#451A16','#FFC857']];
-function item(p){if(p.id[0]=='g'&&p.id.length==2)return `<div class="it"><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt"><button class="btn b3 dl" data-k="gv_pdf" data-n="Gafetes verticales">PDF vertical</button><button class="btn b3 dl" data-k="gh_pdf" data-n="Gafetes horizontales">PDF horizontal</button><button class="btn b4 dl" data-k="${p.id}_canva" data-n="${p.n} (Canva)">Editable en Canva</button></div></div></div>`;return `<div class="it" data-g><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt">`+
+function item(p){if(p.id[0]=='g'&&p.id.length==2)return `<div class="it"><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt"><button class="btn b3 dl" data-k="gv_pdf" data-n="Gafetes verticales">PDF vertical</button><button class="btn b3 dl" data-k="gh_pdf" data-n="Gafetes horizontales">PDF horizontal</button><button class="btn b4 dl" data-k="gv_canva" data-n="Gafetes verticales (Canva)">Canva vertical</button><button class="btn b4 dl" data-k="gh_canva" data-n="Gafetes horizontales (Canva)">Canva horizontal</button></div></div></div>`;return `<div class="it" data-g><button class="th" data-z="${p.img}" data-t="${p.n}" aria-label="Ampliar ${p.n}"><img src="${p.img}" alt="" loading="lazy"></button><div><b>${p.n}</b><small>${p.d}</small><div class="bt">`+
  (p.both<0?`<button class="btn b3 dl" data-k="${p.id}_pdf" data-n="${p.n}">PDF</button>`:`<button class="btn b3 dl" data-k="${p.id}_pdf" data-n="${p.n}">PDF llenable</button>`+(p.both?`<button class="btn b4 dl" data-k="${p.id}_canva" data-n="${p.n} (Canva)">Editable en Canva</button>`:''))+`</div></div></div>`}
 function promo(){return `<div class="mo">`+MO.map(m=>`<div class="mi${m[4]?' w':''}"><button class="im" data-z="${m[2]}" data-t="${m[1]}" aria-label="Ampliar ${m[1]}"><img src="${m[2]}" alt="" loading="lazy"></button><b>${m[1]}</b><small>${m[3]}</small><button class="btn b3 dl" data-k="${m[0]}" data-n="${m[1]}">Descargar</button></div>`).join('')+`</div>
 <div class="sub"><h4>Ilustraciones generales</h4><button class="btn b3 dl" data-k="ilustraciones_zip" data-n="Ilustraciones (ZIP)">Descargar todas (ZIP)</button></div>
